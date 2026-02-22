@@ -1,0 +1,66 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 80px;
+    padding-right: 80px;
+    box-sizing: border-box;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 500;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: #000000;
+    letter-spacing: -0.02em;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 48px;
+    align-items: center;
+}
+
+.nav-link {
+    font-size: 16px;
+    font-weight: 400;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: #000000;
+    cursor: pointer;
+    text-decoration: none;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.remix-button {
+    width: auto;
+    height: 44px;
+    padding-left: 28px;
+    padding-right: 28px;
+    background: #000000;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.remix-button span {
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: #FFFFFF;
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    .nav-menu {
+        display: none;
+        /* Hide nav links on mobile for now per common pattern or keep simplistic */
+    }
+}

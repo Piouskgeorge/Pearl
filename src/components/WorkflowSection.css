@@ -1,0 +1,139 @@
+.workflow-section-v2 {
+    width: 100%;
+    padding: 120px 40px;
+    background-color: #FAFAFA;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+}
+
+.workflow-container-v2 {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    gap: 80px;
+}
+
+.workflow-left {
+    width: 35%;
+    position: relative;
+}
+
+.workflow-sticky-content {
+    position: sticky;
+    top: 180px;
+    display: flex;
+    flex-direction: column;
+}
+
+.workflow-label-v2 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6B7280;
+    margin-bottom: 24px;
+    font-family: "Inter", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.workflow-title-v2 {
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 500;
+    line-height: 1.1;
+    color: #000000;
+    margin: 0 0 24px 0;
+    font-family: "Inter", sans-serif;
+    letter-spacing: -0.02em;
+}
+
+.workflow-subtitle-v2 {
+    font-size: 16px;
+    color: #6B7280;
+    line-height: 1.6;
+    margin: 0 0 40px 0;
+    font-family: "Inter", sans-serif;
+}
+
+.workflow-right {
+    width: 65%;
+    /* Must have explicitly defined height or padding bottom to allow scrolling through cards */
+    padding-bottom: 120px;
+}
+
+.cards-stack-container {
+    position: relative;
+    width: 100%;
+}
+
+.workflow-step-card-v2 {
+    background-color: #FFFFFF;
+    padding: 48px;
+    border-radius: 24px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    position: relative;
+    overflow: hidden;
+}
+
+.step-content {
+    position: relative;
+    z-index: 1;
+}
+
+.step-title-v2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #000000;
+    margin: 0;
+    font-family: "Inter", sans-serif;
+}
+
+.step-desc-v2 {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #6B7280;
+    margin: 0;
+    font-family: "Inter", sans-serif;
+}
+
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .workflow-container-v2 {
+        flex-direction: column;
+        gap: 64px;
+    }
+
+    .workflow-left,
+    .workflow-right {
+        width: 100%;
+    }
+
+    .workflow-sticky-content {
+        position: static;
+        margin-bottom: 40px;
+    }
+
+    .workflow-step-card-v2 {
+        position: relative !important;
+        /* Disable sticky stack on tablet/mobile */
+        top: auto !important;
+        margin-bottom: 24px !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .workflow-section-v2 {
+        padding: 80px 24px;
+    }
+
+    .workflow-step-card-v2 {
+        padding: 32px 24px;
+        border-radius: 16px;
+    }
+
+    .step-desc-v2 {
+        padding-left: 0 !important;
+        margin-top: 16px;
+    }
+}

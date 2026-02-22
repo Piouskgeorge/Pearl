@@ -1,0 +1,103 @@
+.portfolio-grid-section {
+    width: 100%;
+    padding: 120px 40px;
+    background-color: #FFFFFF;
+    box-sizing: border-box;
+}
+
+.portfolio-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.portfolio-stack-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1000px;
+    /* narrowed slightly for vertical focus */
+    margin: 0 auto;
+    position: relative;
+    padding-bottom: 80px;
+}
+
+.project-card-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    cursor: pointer;
+}
+
+.image-wrapper {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background-color: #E5E5E7;
+    /* The specific light gray from images */
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.image-wrapper:hover {
+    transform: scale(0.98);
+}
+
+.project-dummy-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: multiply;
+    /* Helps blend dummy image with gray bg */
+    opacity: 0.8;
+}
+
+.card-arrow-btn {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.card-arrow-btn:hover {
+    background: #FFFFFF;
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-client {
+    font-size: 15px;
+    color: #666666;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+}
+
+.info-title {
+    font-size: 24px;
+    color: #000000;
+    font-weight: 400;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+@media (max-width: 768px) {
+    .portfolio-two-col {
+        grid-template-columns: 1fr;
+    }
+}

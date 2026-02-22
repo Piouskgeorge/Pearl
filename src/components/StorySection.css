@@ -1,0 +1,128 @@
+.story-section {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #FAFAFA;
+    padding: 120px 80px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.content-wrapper {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+}
+
+.section-label {
+    font-size: 15px;
+    font-weight: 400;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: #000000;
+    letter-spacing: 0.01em;
+    min-width: 120px;
+    flex-shrink: 0;
+}
+
+.headline-wrapper {
+    flex: 1;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Using a class for the mixed headline text since they share most props */
+.headline-text {
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 500;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: #000000;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 0;
+    display: inline;
+}
+
+.headline-text.gray {
+    color: #A8A8A8;
+}
+
+.cta-wrapper {
+    display: flex;
+    align-items: flex-start;
+    min-width: 140px;
+    flex-shrink: 0;
+}
+
+.cta-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.cta-link:hover {
+    opacity: 0.6;
+}
+
+.cta-text {
+    font-size: 16px;
+    font-weight: 400;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: #000000;
+    letter-spacing: 0.01em;
+}
+
+/* Footer Badge */
+.footer-badge {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 100;
+}
+
+.made-in-framer {
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: #000000;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .story-section {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    .content-wrapper {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .headline-text {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .story-section {
+        padding: 60px 20px;
+    }
+
+    .content-wrapper {
+        gap: 30px;
+    }
+
+    .headline-text {
+        font-size: 32px;
+    }
+}
