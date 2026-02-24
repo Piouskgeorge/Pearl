@@ -42,6 +42,7 @@ const Header = ({ setCurrentPage, currentPage }) => {
     { name: 'Services', id: 'services' },
     { name: 'About', id: 'about' },
     { name: 'Process', id: 'home' },
+    { name: 'How Kripio Works', id: 'how-kripio-works' },
     { name: 'Contact', id: 'contact' },
   ];
 

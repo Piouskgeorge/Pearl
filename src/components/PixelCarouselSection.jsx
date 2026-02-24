@@ -100,7 +100,7 @@ const PixelCarouselSection = ({ setCurrentPage }) => {
                     maxWidth: '600px',
                     fontWeight: 400
                 }}>
-                    Capturing moments, creating memories. Through my lens, i capture stunning visuals that bring your brand to life with clarity, emotion, and impact.
+                    Proof that the details matter. Every interface we ship is crafted pixel by pixel — because the products people love are built by teams who refuse to accept 'good enough'.
                 </p>
 
                 {/* Button */}
@@ -134,7 +134,7 @@ const PixelCarouselSection = ({ setCurrentPage }) => {
                         </svg>
                     </div>
                     <span style={{ fontSize: '15px', fontWeight: 600, color: '#111111' }}>
-                        Book an appointment
+                        Start a project
                     </span>
                 </motion.button>
             </motion.div>

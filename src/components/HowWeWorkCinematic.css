@@ -1,0 +1,475 @@
+/* HowWeWorkCinematic.css - The 24/7 Obsession Visualizer */
+
+.cinematic-container {
+    position: relative;
+    width: 100%;
+    /* Very tall to allow for a long, cinematic scroll experience */
+    min-height: 400vh;
+    background-color: #020205;
+    /* Base deep space */
+    overflow: hidden;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+}
+
+/* --- LAYER 1 & 2: Backgrounds & Particles --- */
+.sky-layer {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.sky-gradient {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.stars-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255, 255, 255, 0.8) 100%, transparent),
+        radial-gradient(1.5px 1.5px at 30% 60%, rgba(255, 255, 255, 0.6) 100%, transparent),
+        radial-gradient(2px 2px at 80% 40%, rgba(255, 255, 255, 0.5) 100%, transparent),
+        radial-gradient(1px 1px at 90% 80%, rgba(255, 255, 255, 0.9) 100%, transparent),
+        radial-gradient(1px 1px at 40% 10%, rgba(255, 255, 255, 0.7) 100%, transparent),
+        radial-gradient(2px 2px at 60% 80%, rgba(255, 255, 255, 0.4) 100%, transparent);
+    background-size: 200px 200px;
+    opacity: 0;
+    /* Animated in React */
+}
+
+/* Sun / Moon */
+.sun-moon {
+    position: absolute;
+    border-radius: 50%;
+    left: 80%;
+    top: 20%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 60px rgba(255, 200, 100, 0.8);
+    transition: box-shadow 0.3s ease;
+}
+
+/* Office Silhouette */
+.city-silhouette {
+    position: absolute;
+    bottom: -5vh;
+    left: 0;
+    width: 100%;
+    height: 30vh;
+    background-size: cover;
+    background-position: bottom;
+    background-image: url('data:image/svg+xml;utf8,<svg preserveAspectRatio="none" viewBox="0 0 1000 200" xmlns="http://www.w3.org/2000/svg"><path d="M0,200 L0,150 L50,150 L50,80 L120,80 L120,120 L160,120 L160,40 L250,40 L250,90 L300,90 L300,20 L400,20 L400,100 L450,100 L450,60 L550,60 L550,140 L600,140 L600,50 L700,50 L700,110 L750,110 L750,30 L850,30 L850,130 L900,130 L900,70 L1000,70 L1000,200 Z" fill="%2305050A"/></svg>');
+    z-index: 2;
+}
+
+.city-windows {
+    position: absolute;
+    bottom: -5vh;
+    left: 0;
+    width: 100%;
+    height: 30vh;
+    background-size: cover;
+    background-position: bottom;
+    /* Tiny glowing windows */
+    background-image:
+        radial-gradient(2px 2px at 30px 100px, rgba(255, 220, 100, 0.8) 100%, transparent),
+        radial-gradient(2px 2px at 80px 130px, rgba(255, 220, 100, 0.8) 100%, transparent),
+        radial-gradient(2px 2px at 180px 80px, rgba(255, 220, 100, 0.8) 100%, transparent),
+        radial-gradient(2px 2px at 220px 60px, rgba(255, 220, 100, 0.8) 100%, transparent),
+        radial-gradient(2px 2px at 350px 50px, rgba(255, 220, 100, 0.8) 100%, transparent),
+        radial-gradient(2px 2px at 420px 120px, rgba(255, 220, 100, 0.8) 100%, transparent),
+        radial-gradient(2px 2px at 500px 80px, rgba(255, 220, 100, 0.8) 100%, transparent),
+        radial-gradient(2px 2px at 650px 70px, rgba(255, 220, 100, 0.8) 100%, transparent),
+        radial-gradient(2px 2px at 800px 50px, rgba(255, 220, 100, 0.8) 100%, transparent),
+        radial-gradient(2px 2px at 920px 100px, rgba(255, 220, 100, 0.8) 100%, transparent);
+    z-index: 3;
+    mix-blend-mode: screen;
+}
+
+/* --- LAYER 4: 3D Text --- */
+.parallax-text-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    perspective: 1000px;
+}
+
+.parallax-word {
+    position: absolute;
+    font-size: clamp(80px, 15vw, 250px);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.05);
+    transform-style: preserve-3d;
+    mix-blend-mode: overlay;
+    transition: text-shadow 0.3s ease;
+}
+
+/* --- CONTENT SCROLL AREA --- */
+.cine-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+.cine-header-section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 40px;
+}
+
+.cine-header-section h2 {
+    font-size: clamp(50px, 8vw, 100px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.4) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 24px;
+}
+
+.cine-header-section p {
+    font-size: 24px;
+    color: rgba(255, 255, 255, 0.6);
+    max-width: 800px;
+}
+
+/* --- TIMELINE --- */
+.cine-timeline-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    padding: 100px 40px;
+}
+
+.cine-central-line-bg {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateX(-50%);
+}
+
+.cine-central-line-glow {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 4px;
+    background: #00d2ff;
+    box-shadow: 0 0 20px #00d2ff, 0 0 40px #3a7bd5;
+    transform: translateX(-50%);
+    transform-origin: top;
+    border-radius: 4px;
+    z-index: 5;
+}
+
+/* Accumulation Counters */
+.cine-accumulation {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(0, 210, 255, 0.3);
+    backdrop-filter: blur(10px);
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-size: 12px;
+    color: #00d2ff;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    z-index: 6;
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.1);
+}
+
+/* --- CARDS --- */
+.cine-step-row {
+    position: relative;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 15vh;
+    perspective: 1200px;
+    /* For 3D entry */
+}
+
+.cine-step-row:nth-child(even) {
+    justify-content: flex-end;
+}
+
+.cine-card {
+    width: calc(50% - 80px);
+    background: rgba(15, 15, 20, 0.4);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    padding: 48px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    position: relative;
+    transform-style: preserve-3d;
+    overflow: hidden;
+}
+
+/* Animated Border Glow */
+.cine-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    padding: 1px;
+    background: linear-gradient(45deg,
+            transparent,
+            rgba(0, 210, 255, 0.1),
+            rgba(255, 255, 255, 0.3),
+            rgba(0, 210, 255, 0.1),
+            transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    background-size: 200% 200%;
+    animation: borderGlow 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes borderGlow {
+    0% {
+        background-position: 0% 0%;
+    }
+
+    100% {
+        background-position: 200% 200%;
+    }
+}
+
+.cine-card:hover {
+    border-color: rgba(0, 210, 255, 0.3);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 210, 255, 0.1) inset;
+}
+
+.cine-step-num {
+    font-size: 14px;
+    color: #00d2ff;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 24px;
+    display: block;
+}
+
+.cine-card h3 {
+    font-size: 36px;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.cine-card p {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+/* Liquid Progress Bar */
+.cine-progress-wrapper {
+    margin-top: 24px;
+}
+
+.cine-progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+}
+
+.cine-progress-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 99px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.cine-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+    border-radius: 99px;
+    position: relative;
+    transform-origin: left;
+}
+
+.cine-progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: liquidShimmer 2s infinite linear;
+}
+
+@keyframes liquidShimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* --- MICRO-ANIMATION CONTAINERS --- */
+.cine-micro-container {
+    height: 160px;
+    margin-bottom: 32px;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Step 1: Brain Scan */
+.brain-net {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+}
+
+.brain-node {
+    transform-origin: center;
+    animation: pulseNode 2s infinite alternate;
+}
+
+@keyframes pulseNode {
+    0% {
+        r: 2;
+        fill: #fff;
+    }
+
+    100% {
+        r: 4;
+        fill: #00d2ff;
+        box-shadow: 0 0 10px #00d2ff;
+    }
+}
+
+/* Step 4: Code Rain & Server */
+.code-rain-col {
+    position: absolute;
+    top: -20px;
+    font-family: monospace;
+    font-size: 10px;
+    color: rgba(0, 210, 255, 0.4);
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    white-space: nowrap;
+}
+
+.server-rack {
+    width: 80px;
+    height: 100px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+    background: #050505;
+    z-index: 2;
+}
+
+.server-unit {
+    flex: 1;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    gap: 4px;
+}
+
+.server-blink {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #333;
+}
+
+.server-blink.active {
+    background: #00ff00;
+    box-shadow: 0 0 5px #00ff00;
+}
+
+/* --- CTA SECTION --- */
+.cine-cta-section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+}
+
+.magnetic-btn {
+    padding: 24px 64px;
+    background: #ffffff;
+    color: #000000;
+    font-size: 20px;
+    font-weight: 700;
+    border-radius: 99px;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.1s;
+    box-shadow: 0 20px 40px rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 900px) {
+
+    .cine-central-line-bg,
+    .cine-central-line-glow {
+        left: 20px;
+    }
+
+    .cine-step-row {
+        justify-content: flex-end;
+    }
+
+    .cine-card {
+        width: calc(100% - 60px);
+    }
+
+    .cine-accumulation {
+        left: 20px;
+        transform: translate(10px, -50%);
+        /* move it right of the line */
+    }
+}

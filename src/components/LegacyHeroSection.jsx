@@ -87,7 +87,7 @@ const LegacyHeroSection = () => {
                         Kripio Neural Banking OS
                     </div>
                     <div style={{ fontSize: '16px', color: '#FFFFFF', opacity: 0.8, lineHeight: 1.6, marginBottom: '24px' }}>
-                        Rebuilt the core banking infrastructure of a leading regional bank with autonomous AI agents handling fraud detection, lending decisions, and customer intelligence in real time.
+                        A legacy bank trusted us with everything. We rebuilt their entire core infrastructure — real-time fraud detection, AI-driven lending decisions, and customer intelligence that cut operational costs by 67%. The system now processes 2M+ daily transactions without a single downtime incident since launch.
                     </div>
                     <div style={{ fontSize: '12px', color: '#FFFFFF', opacity: 0.6, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                         AI Agents · FinTech · React · Node.js

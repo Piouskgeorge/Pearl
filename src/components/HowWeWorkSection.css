@@ -1,0 +1,299 @@
+.hww-section {
+    position: relative;
+    background-color: #FDFDFD;
+    /* Brighter pearl base */
+    color: #1F2937;
+    overflow: hidden;
+    padding: 140px 0;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Elegant Pearl Gradient Animation */
+.hww-gradient-bg {
+    position: absolute;
+    inset: 0;
+    /* Soft pastel/pearl gradients */
+    background:
+        radial-gradient(circle at 15% 10%, rgba(245, 230, 240, 0.7) 0%, transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(230, 240, 255, 0.7) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(255, 250, 240, 0.5) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hww-content-wrapper {
+    max-width: 1200px;
+    /* Slightly narrower for a cleaner timeline */
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 10;
+}
+
+.hww-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 100px auto;
+}
+
+.hww-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #F3F4F6;
+    border: 1px solid #E5E7EB;
+    border-radius: 99px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #4F46E5;
+    font-weight: 600;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.hww-header h2 {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    color: #111827;
+}
+
+.hww-header p {
+    font-size: 18px;
+    color: #6B7280;
+    line-height: 1.6;
+}
+
+/* Clean, standard timeline setup */
+.hww-timeline-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.hww-steps-wrapper {
+    padding: 40px 0;
+    position: relative;
+}
+
+/* The vertical dashed line for a "royalty-free" vector look */
+.hww-central-line-bg {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    /* Soft dashed line */
+    background-image: linear-gradient(#E5E7EB 50%, rgba(255, 255, 255, 0) 0%);
+    background-position: right;
+    background-size: 2px 14px;
+    background-repeat: repeat-y;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+/* The filled timeline progress */
+.hww-central-line-fg {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 4px;
+    background: linear-gradient(180deg, #A8C0FF 0%, #3f2b96 100%);
+    transform: translateX(-50%);
+    transform-origin: top;
+    border-radius: 4px;
+    z-index: 2;
+    box-shadow: 0 0 15px rgba(63, 43, 150, 0.2);
+}
+
+.hww-step-row {
+    position: relative;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 80px;
+    width: 100%;
+}
+
+.hww-step-row:nth-child(even) {
+    justify-content: flex-end;
+}
+
+/* Timeline Dot + Icon */
+.hww-timeline-dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px;
+    height: 56px;
+    background-color: #ffffff;
+    border: 2px solid #E5E7EB;
+    border-radius: 50%;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.hww-timeline-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Clean Info Card */
+.hww-content-card {
+    width: calc(50% - 60px);
+    background: #ffffff;
+    border: 1px solid #F3F4F6;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    position: relative;
+    z-index: 4;
+}
+
+/* A little "tail" pointing to the timeline, pure CSS */
+.hww-step-row:nth-child(odd) .hww-content-card::after {
+    content: '';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+    width: 20px;
+    height: 20px;
+    background: #ffffff;
+    border-top: 1px solid #F3F4F6;
+    border-right: 1px solid #F3F4F6;
+}
+
+.hww-step-row:nth-child(even) .hww-content-card::after {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-135deg);
+    width: 20px;
+    height: 20px;
+    background: #ffffff;
+    border-top: 1px solid #F3F4F6;
+    border-right: 1px solid #F3F4F6;
+}
+
+.hww-card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.hww-step-badge {
+    font-size: 13px;
+    font-weight: 700;
+    color: #4F46E5;
+    background-color: #EEF2FF;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.hww-content-card h3 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.hww-content-card p {
+    font-size: 15px;
+    color: #6B7280;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.hww-effort-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4B5563;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.hww-effort-bar-bg {
+    width: 100%;
+    height: 6px;
+    background-color: #F3F4F6;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.hww-effort-bar-fg {
+    height: 100%;
+    background: linear-gradient(90deg, #3B82F6 0%, #8B5CF6 100%);
+    border-radius: 3px;
+    transform-origin: left;
+}
+
+.hww-cta-container {
+    text-align: center;
+    margin-top: 120px;
+    position: relative;
+    z-index: 10;
+}
+
+.hww-cta-btn {
+    padding: 20px 40px;
+    background-color: #111827;
+    color: #ffffff;
+    border-radius: 99px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 900px) {
+
+    .hww-central-line-bg,
+    .hww-central-line-fg {
+        left: 30px;
+        transform: none;
+    }
+
+    .hww-timeline-dot {
+        left: 30px;
+        transform: translate(-50%, -50%);
+        width: 48px;
+        height: 48px;
+    }
+
+    .hww-step-row,
+    .hww-step-row:nth-child(even) {
+        justify-content: flex-end;
+        padding-left: 80px;
+    }
+
+    .hww-content-card {
+        width: 100%;
+    }
+
+    /* Adjust tails for mobile stacking */
+    .hww-step-row:nth-child(odd) .hww-content-card::after,
+    .hww-step-row:nth-child(even) .hww-content-card::after {
+        left: -10px;
+        right: auto;
+        transform: translateY(-50%) rotate(-135deg);
+    }
+}

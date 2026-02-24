@@ -13,6 +13,7 @@ const SplashScreen = ({ finishLoading }) => {
     }, [finishLoading]);
 
     const word = "KRIPIO";
+    const tagWords = ["Enterprise", "AI", "Design", "Craft"];
     const letterVariants = {
         hidden: { opacity: 0, y: 20 },
         visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
@@ -59,6 +60,34 @@ const SplashScreen = ({ finishLoading }) => {
                     {word.split("").map((char, index) => (
                         <motion.span key={index} variants={letterVariants}>
                             {char}
+                        </motion.span>
+                    ))}
+                </motion.div>
+
+                <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1.0, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                    style={{
+                        marginTop: '24px',
+                        display: 'flex',
+                        gap: '24px',
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        letterSpacing: '0.18em',
+                        color: 'rgba(255,255,255,0.25)',
+                        textTransform: 'uppercase',
+                        fontFamily: '"Inter", sans-serif',
+                    }}
+                >
+                    {tagWords.map((w, i) => (
+                        <motion.span
+                            key={w}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 1.0 + i * 0.12, duration: 0.6 }}
+                        >
+                            {w}
                         </motion.span>
                     ))}
                 </motion.div>

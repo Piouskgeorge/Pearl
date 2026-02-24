@@ -7,6 +7,7 @@ import WorkPage from './pages/WorkPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import ServicesPage from './pages/ServicesPage';
+import HowKripioWorkPage from './pages/HowKripioWorkPage';
 import SplashScreen from './components/SplashScreen';
 import './App.css';
 
@@ -31,6 +32,7 @@ function App() {
     if (currentPage === 'about') return <AboutPage setCurrentPage={setCurrentPage} />;
     if (currentPage === 'contact') return <ContactPage setCurrentPage={setCurrentPage} />;
     if (currentPage === 'services') return <ServicesPage setCurrentPage={setCurrentPage} />;
+    if (currentPage === 'how-kripio-works') return <HowKripioWorkPage setCurrentPage={setCurrentPage} />;
     return <HomePage setCurrentPage={setCurrentPage} />;
   };
 

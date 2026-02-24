@@ -1,5 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
+import TeamGridSection from '../components/TeamGridSection';
+import TeamMasonrySection from '../components/TeamMasonrySection';
 
 const RevealLine = ({ children, delay = 0, style = {} }) => {
     const ref = useRef(null);
@@ -141,6 +143,13 @@ const AboutPage = ({ setCurrentPage }) => {
                     </motion.button>
                 </motion.div>
             </div>
+
+            {/* Added BOTH Team Sections explicitly per user request */}
+            <div style={{ marginTop: '0px', marginBottom: '0px' }}>
+                <TeamGridSection />
+                <TeamMasonrySection />
+            </div>
+
         </motion.div>
     );
 };

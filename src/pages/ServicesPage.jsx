@@ -1,6 +1,8 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import TeamGridSection from '../components/TeamGridSection';
+import TeamMasonrySection from '../components/TeamMasonrySection';
 
 const services = [
     {
@@ -106,6 +108,12 @@ const ServicesPage = ({ setCurrentPage }) => {
                         <ServiceBlock key={service.id} service={service} index={index} total={services.length} />
                     );
                 })}
+            </div>
+
+            {/* Meet Our Team Sections added per request on Process page */}
+            <div style={{ backgroundColor: '#FFFFFF' }}>
+                <TeamGridSection />
+                <TeamMasonrySection />
             </div>
 
             {/* Footer CTA area matched to light theme */}

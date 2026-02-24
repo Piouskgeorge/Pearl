@@ -11,8 +11,8 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] } }
 }
 
-const headlineLine1 = "Engineering the Future".split(" ");
-const headlineLine2 = "of Intelligent Systems".split(" ");
+const headlineLine1 = "We build what".split(" ");
+const headlineLine2 = "others only promise.".split(" ");
 
 const HeroSection = ({ setCurrentPage }) => {
   return (
@@ -68,6 +68,7 @@ const HeroSection = ({ setCurrentPage }) => {
           zIndex: 0
         }}
       />
+
 
       <div style={{ maxWidth: '1200px', width: '100%', margin: '0 auto', position: 'relative', zIndex: 1 }}>
 
@@ -140,8 +141,7 @@ const HeroSection = ({ setCurrentPage }) => {
             fontFamily: '"Inter", sans-serif',
           }}
         >
-          We build AI-powered products and enterprise platforms
-          for companies that refuse to compromise on quality.
+          The world rewards precision. We embed with your team, strip away the unnecessary, and engineer products your users can't imagine living without.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -208,7 +208,7 @@ const HeroSection = ({ setCurrentPage }) => {
           color: '#000000',
         }}
       >
-        Kripio Studio™ — Enterprise Grade
+        Kripio Studio™ — Made to Matter
       </motion.div>
 
     </motion.section>

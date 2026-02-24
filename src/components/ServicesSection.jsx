@@ -7,28 +7,28 @@ const services = [
     {
         id: 1,
         title: "Web Development",
-        content: "Scalable, high-performance web applications built with modern architecture. Zero templates — every line written for your product.",
+        content: "Web applications that feel ten years ahead of your competition. Zero templates — every architecture decision made for your scale, your users, your ambition.",
         image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80&fit=crop",
         tag: "React · Node · Cloud"
     },
     {
         id: 2,
         title: "Mobile Development",
-        content: "Native iOS and Android applications engineered for speed, reliability, and long-term maintainability at scale.",
+        content: "Apps your users come back to — not because they have to, but because the experience is that good. Engineered for every device, every user, every scenario.",
         image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80&fit=crop",
         tag: "iOS · Android · React Native"
     },
     {
         id: 3,
         title: "AI / ML Solutions",
-        content: "Custom machine learning models, autonomous AI agents, and intelligent automation systems built for real enterprise problems.",
+        content: "Not a chatbot wrapper. Real AI infrastructure — custom models, autonomous agents, and decision systems that handle the work your team shouldn't have to.",
         image: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80&fit=crop",
         tag: "LLMs · Automation · Data"
     },
     {
         id: 4,
         title: "UI / UX Design",
-        content: "Interfaces designed from user research first. Premium, pixel-perfect, and purposeful — because great design drives conversion.",
+        content: "Design that makes people feel smart for choosing you. Every pixel earns its place. Every flow removes friction. Every detail builds trust before a word is read.",
         image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80&fit=crop",
         tag: "Figma · Research · Systems"
     }
@@ -70,8 +70,8 @@ const ServicesSection = ({ setCurrentPage }) => {
 
                 <div className="grid-content header-content">
                     <motion.h1 className="headline-text" variants={itemVariants}>
-                        Explore our comprehensive suite of tech solutions. We deliver premium quality services
-                        <span className="text-gray"> tailored to scale your digital presence.</span>
+                        Not every team can build what we build. We make what's technically excellent
+                        <span className="text-gray"> feel emotionally inevitable — across every product, platform, and pixel.</span>
                     </motion.h1>
 
                     <div className="header-cta">

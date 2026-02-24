@@ -6,32 +6,32 @@ const steps = [
     {
         id: "01",
         title: "Requirement Analysis",
-        description: "We map your goals, technical constraints, and success metrics before a single line of code is written. Clarity first."
+        description: "We don't guess. We ask the hard questions your previous vendors were too afraid to raise — then build around the real answers."
     },
     {
         id: "02",
         title: "Planning & Strategy",
-        description: "Architecture decisions, sprint structure, and risk assessment locked in upfront — so nothing surprises you mid-build."
+        description: "No surprises. No mid-project pivots you didn't see coming. We lock architecture, timeline, and budget before a single sprint begins."
     },
     {
         id: "03",
         title: "Design & Prototyping",
-        description: "High-fidelity prototypes validated with real user testing. You see it, feel it, and approve it before development starts."
+        description: "You see exactly what you're getting — every interaction, every state, every edge case — before a line of production code is written."
     },
     {
         id: "04",
         title: "Development",
-        description: "Clean, documented, peer-reviewed code. We don't cut corners. Every PR is reviewed. Every module is built to last."
+        description: "Every function has a purpose. Every PR gets reviewed. Every module built to outlast the team that built it. No 'we'll fix it later'."
     },
     {
         id: "05",
         title: "Testing & Optimization",
-        description: "Automated test suites, manual QA, performance auditing, and edge case coverage. We ship when it's ready — not before."
+        description: "We test what could go wrong so your users never experience it. Automated suites, real device testing, performance audits. We ship when it's earned."
     },
     {
         id: "06",
         title: "Deployment & Support",
-        description: "Zero-downtime releases, infrastructure monitoring, and a dedicated 30-day post-launch support window. Always."
+        description: "Launch day is just the beginning. We stay 30 days post-launch — monitoring, optimizing, and fixing anything between your product and perfection."
     }
 ];
 
@@ -69,7 +69,7 @@ const WorkflowSection = () => {
                             transition={{ delay: 0.1 }}
                             className="workflow-title-v2"
                         >
-                            How we deliver without compromise
+                            Six disciplines. One obsession: yours.
                         </motion.h2>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
@@ -78,7 +78,7 @@ const WorkflowSection = () => {
                             transition={{ delay: 0.2 }}
                             className="workflow-subtitle-v2"
                         >
-                            Six disciplined stages. Zero shortcuts. Every project.
+                            Six stages of pure commitment. No shortcuts. Every project. Always.
                         </motion.p>
                     </div>
                 </div>

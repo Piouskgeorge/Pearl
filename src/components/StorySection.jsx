@@ -1,7 +1,26 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import './StorySection.css';
+
+const CountUp = ({ target, suffix = '', isInView }) => {
+    const [count, setCount] = useState(0);
+    useEffect(() => {
+        if (!isInView) return;
+        let startTime = null;
+        const duration = 2200;
+        const animate = (timestamp) => {
+            if (!startTime) startTime = timestamp;
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            setCount(Math.round(eased * target));
+            if (progress < 1) requestAnimationFrame(animate);
+        };
+        requestAnimationFrame(animate);
+    }, [isInView, target]);
+    return <span>{count}{suffix}</span>;
+};
 
 const containerVariants = {
     hidden: {},
@@ -14,6 +33,8 @@ const itemVariants = {
 };
 
 const StorySection = ({ setCurrentPage }) => {
+    const statsRef = useRef(null);
+    const isInView = useInView(statsRef, { once: true });
     return (
         <motion.section
             variants={containerVariants}
@@ -41,37 +62,43 @@ const StorySection = ({ setCurrentPage }) => {
                 <div className="headline-wrapper">
                     <h1 style={{ margin: 0 }}>
                         <motion.span className="headline-text" variants={itemVariants}>
-                            We are an enterprise
+                            We exist for
                         </motion.span>
                         <br />
                         <motion.span className="headline-text gray" variants={itemVariants}>
-                            technology partner
+                            those who refuse
                         </motion.span>
                         <br />
                         <motion.span className="headline-text" variants={itemVariants}>
-                            driven by craft.
+                            to build ordinary.
                         </motion.span>
                     </h1>
 
                     <motion.p variants={itemVariants} style={{ fontSize: '16px', color: '#6B7280', maxWidth: '600px', lineHeight: 1.6, marginTop: '40px', fontFamily: '"Inter", sans-serif' }}>
-                        Kripio is not a development shop. We are a strategic technology partner for companies building at the edge of what's possible — where AI, design, and engineering meet without compromise.
+                        Kripio is not a vendor. We are the strategic partner you call when it has to be right — not just good. We embed in your world, understand your domain at depth, and build solutions that outlast every trend.
                     </motion.p>
 
                     <motion.p variants={itemVariants} style={{ fontSize: '16px', color: '#6B7280', maxWidth: '600px', lineHeight: 1.6, marginTop: '20px', fontFamily: '"Inter", sans-serif' }}>
-                        Every engagement is a partnership. We embed with your team, understand your domain deeply, and deliver systems built to last.
+                        We take on fewer clients to give more to each one. Every engagement is measured not by delivery dates, but by outcomes that actually move your business forward.
                     </motion.p>
 
-                    <motion.div variants={itemVariants} style={{ display: 'flex', gap: '64px', marginTop: '64px' }}>
+                    <motion.div variants={itemVariants} style={{ display: 'flex', gap: '64px', marginTop: '64px' }} ref={statsRef}>
                         <div>
-                            <div style={{ fontSize: '32px', fontWeight: 600, color: '#000000', fontFamily: '"Inter", sans-serif' }}>50+</div>
+                            <div style={{ fontSize: '32px', fontWeight: 600, color: '#000000', fontFamily: '"Inter", sans-serif' }}>
+                                <CountUp target={50} suffix="+" isInView={isInView} />
+                            </div>
                             <div style={{ fontSize: '13px', color: '#6B7280', marginTop: '4px', fontFamily: '"Inter", sans-serif' }}>Enterprise Projects</div>
                         </div>
                         <div>
-                            <div style={{ fontSize: '32px', fontWeight: 600, color: '#000000', fontFamily: '"Inter", sans-serif' }}>8+</div>
+                            <div style={{ fontSize: '32px', fontWeight: 600, color: '#000000', fontFamily: '"Inter", sans-serif' }}>
+                                <CountUp target={8} suffix="+" isInView={isInView} />
+                            </div>
                             <div style={{ fontSize: '13px', color: '#6B7280', marginTop: '4px', fontFamily: '"Inter", sans-serif' }}>Years of Craft</div>
                         </div>
                         <div>
-                            <div style={{ fontSize: '32px', fontWeight: 600, color: '#000000', fontFamily: '"Inter", sans-serif' }}>99%</div>
+                            <div style={{ fontSize: '32px', fontWeight: 600, color: '#000000', fontFamily: '"Inter", sans-serif' }}>
+                                <CountUp target={99} suffix="%" isInView={isInView} />
+                            </div>
                             <div style={{ fontSize: '13px', color: '#6B7280', marginTop: '4px', fontFamily: '"Inter", sans-serif' }}>Client Retention</div>
                         </div>
                     </motion.div>

@@ -33,7 +33,7 @@ const FooterSection = ({ setCurrentPage }) => {
                             variants={itemVariants}
                             style={{ textTransform: 'uppercase', letterSpacing: '0.05em', color: '#9CA3AF', marginBottom: '24px' }}
                         >
-                            Ready to build?
+                            Ready when you are.
                         </motion.div>
 
                         <div className="footer-headline-wrapper">
@@ -42,7 +42,7 @@ const FooterSection = ({ setCurrentPage }) => {
                                 variants={itemVariants}
                                 style={{ fontSize: 'clamp(40px, 5vw, 72px)', lineHeight: 1.1, color: '#FFFFFF', fontWeight: 500, letterSpacing: '-0.02em', margin: '0 0 40px 0' }}
                             >
-                                Let's engineer<br />your future.
+                                Let's build something<br />worth remembering.
                             </motion.h2>
                         </div>
 
@@ -67,7 +67,7 @@ const FooterSection = ({ setCurrentPage }) => {
                             >
                                 <span className="footer-cta-text" style={{ color: '#000000', fontWeight: 500 }}>Start a Project →</span>
                             </motion.div>
-                            <span style={{ color: '#9CA3AF', fontSize: '14px' }}>No commitment. Just a conversation.</span>
+                        <span style={{ color: '#9CA3AF', fontSize: '14px' }}>No pitch. No pressure. Just a real conversation.</span>
                         </motion.div>
                     </div>
 
@@ -113,7 +113,7 @@ const FooterSection = ({ setCurrentPage }) => {
                     style={{ borderTop: '1px solid rgba(255,255,255,0.1)', marginTop: '80px', paddingTop: '32px', display: 'flex', justifyContent: 'space-between', color: '#9CA3AF', fontSize: '14px' }}
                 >
                     <div className="copyright">
-                        © 2025 Kripio. All rights reserved.
+                        © 2026 Kripio. All rights reserved.
                     </div>
 
                     <div className="footer-badge" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>

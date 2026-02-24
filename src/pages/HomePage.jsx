@@ -8,6 +8,8 @@ import StorySection from '../components/StorySection';
 import WorkflowSection from '../components/WorkflowSection';
 import ClientsSection from '../components/ClientsSection';
 import FooterSection from '../components/FooterSection';
+import TeamMasonrySection from '../components/TeamMasonrySection';
+import ManifestoSection from '../components/ManifestoSection';
 
 const HomePage = ({ setCurrentPage }) => {
     return (
@@ -16,8 +18,10 @@ const HomePage = ({ setCurrentPage }) => {
             <PixelCarouselSection setCurrentPage={setCurrentPage} />
             <ClientsSection />
             <StorySection setCurrentPage={setCurrentPage} />
+            <ManifestoSection />
             <ServicesSection setCurrentPage={setCurrentPage} />
             <WorkflowSection />
+            <TeamMasonrySection />
             <LegacyHeroSection />
             <PortfolioGrid />
         </div>
