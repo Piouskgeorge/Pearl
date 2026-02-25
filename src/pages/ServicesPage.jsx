@@ -1,41 +1,32 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import TeamGridSection from '../components/TeamGridSection';
-import TeamMasonrySection from '../components/TeamMasonrySection';
+
 
 const services = [
     {
         id: "01",
-        title: "Web Platforms",
-        headline: "Scale without friction.",
-        content: "We engineer complex SaaS platforms, enterprise portals, and high-performance web applications designed to handle millions of requests reliably. Modern architecture. Zero templates. Every line written for your product.",
-        image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80&fit=crop",
-        tags: ["React architecture", "Node.js microservices", "Cloud Infrastructure"]
+        title: "Web Development",
+        headline: "Built to perform at scale.",
+        content: "We build fast, scalable web platforms that turn visitors into customers. SaaS dashboards, e-commerce engines, enterprise portals — every product is engineered with clean architecture and zero templates. Your website isn't a brochure. It's your highest-performing sales channel.",
+        image: "https://images.unsplash.com/photo-1547658719-da2b51169166?w=1200&q=80&fit=crop",
+        tags: ["React / Next.js", "Node.js & REST APIs", "Cloud Deployment", "Performance Optimization"]
     },
     {
         id: "02",
-        title: "Native Mobile",
-        headline: "Pocket-sized powerhouses.",
-        content: "Native iOS and Android applications engineered for speed, reliability, and long-term maintainability at scale. We focus on 60fps animations, offline support, and deep OS integrations to create premium experiences.",
-        image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&q=80&fit=crop",
-        tags: ["iOS Swift", "Android Kotlin", "React Native Hybrid"]
+        title: "App Development",
+        headline: "Mobile apps users keep.",
+        content: "Native iOS and Android apps engineered for retention, not just downloads. We obsess over every interaction — from first tap to thousandth session. 60fps fluidity, offline-first architecture, and deep device integrations that make your app feel like it belongs on the home screen.",
+        image: "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=1200&q=80&fit=crop",
+        tags: ["iOS & Android Native", "React Native", "App Store Launch", "Push & Realtime Sync"]
     },
     {
         id: "03",
-        title: "AI Integration",
-        headline: "Intelligence applied.",
-        content: "Custom machine learning models, autonomous AI agents, and intelligent automation systems built for real enterprise problems. From predictive analytics to LLM-powered internal tools, we make AI practical and profitable.",
-        image: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=1200&q=80&fit=crop",
-        tags: ["LLM Workflows", "Computer Vision", "Data Engineering"]
-    },
-    {
-        id: "04",
-        title: "System Design",
-        headline: "Logic made visible.",
-        content: "Interfaces designed from user research first. Premium, pixel-perfect, and purposeful — because great design drives conversion. We deliver comprehensive design systems and interactive prototypes that developers love.",
-        image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&q=80&fit=crop",
-        tags: ["Figma Systems", "User Research", "Prototyping"]
+        title: "AI Agents",
+        headline: "Automation that thinks.",
+        content: "Custom AI agents that eliminate bottlenecks, cut overheads, and unlock revenue streams you didn't know existed. Not chatbots. Autonomous systems that reason, act, and adapt — trained on your data, integrated into your workflow, and built to scale with your business.",
+        image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=80&fit=crop",
+        tags: ["LLM Agents & Pipelines", "Workflow Automation", "RAG & Knowledge Bases", "API Orchestration"]
     }
 ];
 
@@ -54,7 +45,7 @@ const ServicesPage = ({ setCurrentPage }) => {
                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                         style={{ fontSize: '13px', fontWeight: 600, color: '#6B7280', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '24px' }}
                     >
-                        Capabilities
+                        What We Do
                     </motion.div>
 
                     <motion.h1
@@ -70,7 +61,7 @@ const ServicesPage = ({ setCurrentPage }) => {
                             color: '#000000',
                         }}
                     >
-                        We engineer <br /> <span style={{ color: '#9CA3AF' }}>advantage.</span>
+                    We build what<br /> <span style={{ color: '#9CA3AF' }}>moves your business.</span>
                     </motion.h1>
 
                     <motion.p
@@ -79,7 +70,7 @@ const ServicesPage = ({ setCurrentPage }) => {
                         transition={{ duration: 1, delay: 0.3 }}
                         style={{ fontSize: '20px', color: '#6B7280', maxWidth: '600px', margin: '0 auto', lineHeight: 1.6 }}
                     >
-                        Deep technical expertise across the modern application stack. Concept to deployment.
+                        Web platforms. Mobile apps. AI agents. Three disciplines. One obsessive standard.
                     </motion.p>
                 </div>
 
@@ -110,12 +101,6 @@ const ServicesPage = ({ setCurrentPage }) => {
                 })}
             </div>
 
-            {/* Meet Our Team Sections added per request on Process page */}
-            <div style={{ backgroundColor: '#FFFFFF' }}>
-                <TeamGridSection />
-                <TeamMasonrySection />
-            </div>
-
             {/* Footer CTA area matched to light theme */}
             <div style={{ backgroundColor: '#FFFFFF', padding: '160px 40px', textAlign: 'center', borderTop: '1px solid rgba(0,0,0,0.05)' }}>
                 <motion.h2
@@ -124,7 +109,7 @@ const ServicesPage = ({ setCurrentPage }) => {
                     viewport={{ once: true }}
                     style={{ fontSize: 'clamp(40px, 6vw, 80px)', fontWeight: 500, color: '#000000', marginBottom: '48px', letterSpacing: '-0.03em', lineHeight: 1.1 }}
                 >
-                    Ready to build?
+                    Your next product<br />starts here.
                 </motion.h2>
                 <motion.button
                     initial={{ opacity: 0 }}

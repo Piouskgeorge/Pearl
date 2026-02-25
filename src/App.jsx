@@ -3,12 +3,12 @@ import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import Header from './components/Header';
 import FooterSection from './components/FooterSection';
 import HomePage from './pages/HomePage';
-import WorkPage from './pages/WorkPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import ServicesPage from './pages/ServicesPage';
 import HowKripioWorkPage from './pages/HowKripioWorkPage';
 import SplashScreen from './components/SplashScreen';
+import LanguageSelectorModal from './components/LanguageSelectorModal';
 import './App.css';
 
 function App() {
@@ -28,7 +28,6 @@ function App() {
   }, [currentPage]);
 
   const renderPage = () => {
-    if (currentPage === 'work') return <WorkPage setCurrentPage={setCurrentPage} />;
     if (currentPage === 'about') return <AboutPage setCurrentPage={setCurrentPage} />;
     if (currentPage === 'contact') return <ContactPage setCurrentPage={setCurrentPage} />;
     if (currentPage === 'services') return <ServicesPage setCurrentPage={setCurrentPage} />;
@@ -42,6 +41,7 @@ function App() {
 
       {!isLoading && (
         <>
+          <LanguageSelectorModal />
           {/* Global Scroll Progress Bar — outside filter container so position:fixed works */}
           <motion.div
             style={{
@@ -49,8 +49,9 @@ function App() {
               top: 0,
               left: 0,
               right: 0,
-              height: '4px',
+              height: '2px',
               backgroundColor: '#000000',
+              opacity: 0.75,
               transformOrigin: '0%',
               scaleX,
               zIndex: 9999

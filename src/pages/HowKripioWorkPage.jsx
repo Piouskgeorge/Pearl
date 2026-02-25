@@ -9,7 +9,7 @@ const itemVariants = {
 
 const HowKripioWorkPage = ({ setCurrentPage }) => {
     return (
-        <div style={{ backgroundColor: '#FDFBF7', width: '100%' }}>
+        <div style={{ backgroundColor: '#FFFFFF', width: '100%' }}>
 
             {/* Page Hero */}
             <motion.section
@@ -24,7 +24,7 @@ const HowKripioWorkPage = ({ setCurrentPage }) => {
                     justifyContent: 'flex-end',
                     padding: '160px 80px 80px 80px',
                     boxSizing: 'border-box',
-                    backgroundColor: '#FDFBF7',
+                    backgroundColor: '#FFFFFF',
                 }}
             >
                 <div style={{ maxWidth: '1200px', width: '100%', margin: '0 auto' }}>
@@ -41,7 +41,7 @@ const HowKripioWorkPage = ({ setCurrentPage }) => {
                             fontFamily: '"Inter", sans-serif',
                         }}
                     >
-                        Our Process
+                        The Method
                     </motion.div>
 
                     <motion.h1
@@ -57,8 +57,8 @@ const HowKripioWorkPage = ({ setCurrentPage }) => {
                             maxWidth: '800px',
                         }}
                     >
-                        How we turn your vision<br />
-                        <span style={{ color: '#9CA3AF' }}>into something that lasts.</span>
+                        How we build the product<br />
+                        <span style={{ color: '#9CA3AF' }}>your market won't forget.</span>
                     </motion.h1>
 
                     <motion.p
@@ -71,8 +71,8 @@ const HowKripioWorkPage = ({ setCurrentPage }) => {
                             fontFamily: '"Inter", sans-serif',
                         }}
                     >
-                        Six stages of pure commitment — each one a non-negotiable step
-                        between your brief and the product people remember.
+                        Six deliberate stages. Each one engineered to close the gap
+                        between your idea and a product your market can't ignore.
                     </motion.p>
 
                 </div>

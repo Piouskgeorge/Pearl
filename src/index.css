@@ -74,3 +74,47 @@ h6 {
     transform: translateY(0);
   }
 }
+
+/* ─── Accessibility ──────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+}
+
+/* ─── Ambient blob animation ─────────────────────────── */
+@keyframes blobFloat {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50%       { transform: scale(1.15) translateY(-12px); }
+}
+
+.ambient-blob {
+  animation: blobFloat 10s ease-in-out infinite;
+}
+
+/* ─── Hamburger / mobile nav ─────────────────────────── */
+.hamburger-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .hamburger-btn {
+    display: flex !important;
+  }
+
+  .desktop-nav {
+    display: none !important;
+  }
+
+  .desktop-cta {
+    display: none !important;
+  }
+
+  .hero-section {
+    padding: 120px 24px 64px 24px !important;
+  }
+}

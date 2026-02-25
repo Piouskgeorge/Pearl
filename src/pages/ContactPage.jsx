@@ -53,10 +53,10 @@ const ContactPage = ({ setCurrentPage }) => {
                         </div>
                         <input type="email" placeholder="Email" style={inputStyle} />
                         <select style={{ ...inputStyle, appearance: 'none', color: '#6B7280' }}>
-                            <option>AI / ML Solution</option>
-                            <option>Web Platform</option>
-                            <option>Mobile Application</option>
-                            <option>UI/UX Design</option>
+                            <option>Web Development</option>
+                            <option>App Development</option>
+                            <option>AI Agents</option>
+                        
                         </select>
                         <textarea placeholder="Message" rows={6} style={{ ...inputStyle, resize: 'vertical' }}></textarea>
 
@@ -89,7 +89,7 @@ const ContactPage = ({ setCurrentPage }) => {
                     >
                         <div style={{ marginBottom: '40px' }}>
                             <div style={{ fontSize: '13px', color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '8px', fontWeight: 600 }}>Email</div>
-                            <div style={{ fontSize: '20px', color: '#000000', fontWeight: 500 }}>hello@kripio.com</div>
+                            <a href="mailto:hello@kripio.com" style={{ fontSize: '20px', color: '#000000', fontWeight: 500, textDecoration: 'none' }}>hello@kripio.com</a>
                         </div>
                         <div style={{ marginBottom: '40px' }}>
                             <div style={{ fontSize: '13px', color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '8px', fontWeight: 600 }}>Response Time</div>

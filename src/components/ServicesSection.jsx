@@ -7,30 +7,23 @@ const services = [
     {
         id: 1,
         title: "Web Development",
-        content: "Web applications that feel ten years ahead of your competition. Zero templates — every architecture decision made for your scale, your users, your ambition.",
-        image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80&fit=crop",
-        tag: "React · Node · Cloud"
+        content: "We build fast, scalable web platforms that turn visitors into customers. SaaS dashboards, e-commerce engines, enterprise portals — every product is engineered with clean architecture and zero templates. Your website isn't a brochure. It's your highest-performing sales channel.",
+        image: "https://images.unsplash.com/photo-1547658719-da2b51169166?w=1200&q=80&fit=crop",
+        tag: "React / Next.js · Node.js & REST APIs · Cloud Deployment"
     },
     {
         id: 2,
-        title: "Mobile Development",
-        content: "Apps your users come back to — not because they have to, but because the experience is that good. Engineered for every device, every user, every scenario.",
-        image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80&fit=crop",
-        tag: "iOS · Android · React Native"
+        title: "App Development",
+        content: "Native iOS and Android apps engineered for retention, not just downloads. We obsess over every interaction — from first tap to thousandth session. 60fps fluidity, offline-first architecture, and deep device integrations that make your app feel like it belongs on the home screen.",
+        image: "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=1200&q=80&fit=crop",
+        tag: "iOS & Android Native · React Native · App Store Launch"
     },
     {
         id: 3,
-        title: "AI / ML Solutions",
-        content: "Not a chatbot wrapper. Real AI infrastructure — custom models, autonomous agents, and decision systems that handle the work your team shouldn't have to.",
-        image: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80&fit=crop",
-        tag: "LLMs · Automation · Data"
-    },
-    {
-        id: 4,
-        title: "UI / UX Design",
-        content: "Design that makes people feel smart for choosing you. Every pixel earns its place. Every flow removes friction. Every detail builds trust before a word is read.",
-        image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80&fit=crop",
-        tag: "Figma · Research · Systems"
+        title: "AI Agents",
+        content: "Custom AI agents that eliminate bottlenecks, cut overheads, and unlock revenue streams you didn't know existed. Not chatbots. Autonomous systems that reason, act, and adapt — trained on your data, integrated into your workflow, and built to scale with your business.",
+        image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=80&fit=crop",
+        tag: "LLM Agents & Pipelines · Workflow Automation · RAG & Knowledge Bases"
     }
 ];
 

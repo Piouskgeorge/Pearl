@@ -1,56 +1,43 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import './TeamGridSection.css';
+import rubin from '../images/rubin.jpg';
+import piousgeorge from '../images/piousgeorge.jpg';
+import krishna from '../images/krishna.jpg';
+import kavin from '../images/kavin.jpg';
+import bhoopesh from '../images/bhoopesh.jpg';
 
 const teamMembers = [
     {
-        name: "Lisa Thompson",
-        role: "Customer Success Manager",
-        desc: "Dedicated to ensuring customer satisfaction and success, with a proactive approach to client support and retention.",
-        image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=300"
-    },
-    {
-        name: "Laura Davis",
-        role: "COO",
-        desc: "Operations specialist with a background in scaling startups, ensuring smooth and efficient company operations.",
-        image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=300"
-    },
-    {
-        name: "Tom White",
-        role: "Head of Product",
-        desc: "Passionate product manager focused on delivering user-centric solutions that meet market needs.",
-        image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=300"
-    },
-    {
-        name: "James Wilson",
-        role: "CTO",
-        desc: "Technical guru with a passion for developing scalable and secure cloud-based applications.",
-        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=300"
-    },
-    {
-        name: "Sarah Williams",
-        role: "Director of Sales",
-        desc: "Sales strategist with a proven track record of expanding market reach and driving revenue growth.",
-        image: "https://images.unsplash.com/photo-1531123897727-8f129e1bf98c?auto=format&fit=crop&q=80&w=300"
-    },
-    {
-        name: "David Miller",
-        role: "Lead Software Engineer",
-        desc: "Senior developer with a knack for building robust software architectures and mentoring engineering teams.",
-        image: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=300"
-    },
-    {
-        name: "Emily Johnson",
-        role: "Marketing",
-        desc: "Marketing expert specializing in digital strategies and brand growth for SaaS products.",
-        image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&q=80&w=300"
-    },
-    {
-        name: "Jillie Bernard",
+        name: "Rubin",
         role: "Founder & CEO",
-        desc: "Visionary leader with over 15 years of experience in the tech industry, driving innovative SaaS solutions.",
-        image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=300"
-    }
+        desc: "Visionary leader driving the company's strategic direction with deep expertise in product and technology.",
+        image: rubin
+    },
+    {
+        name: "Pious George",
+        role: "CTO",
+        desc: "Technical architect building scalable, secure systems that power our clients' most critical products.",
+        image: piousgeorge
+    },
+    {
+        name: "Krishna",
+        role: "Lead Developer",
+        desc: "Full-stack engineer with a passion for clean code, performance, and pixel-perfect delivery.",
+        image: krishna
+    },
+    {
+        name: "Kavin",
+        role: "UI/UX Designer",
+        desc: "Crafting interfaces that convert — balancing aesthetics with user psychology and business goals.",
+        image: kavin
+    },
+    {
+        name: "Bhoopesh",
+        role: "AI Engineer",
+        desc: "Building autonomous AI agents and intelligent pipelines that eliminate manual work and unlock growth.",
+        image: bhoopesh
+    },
 ];
 
 const LinkedInIcon = () => (
@@ -79,7 +66,7 @@ const TeamGridSection = () => {
             <div className="team-grid-top-gradient"></div>
 
             <div className="team-grid-header">
-                <h2>The Futureblox Team</h2>
+                <h2>The Kripio Team</h2>
                 <p>A diverse group of passionate professionals, each bringing unique skills and experiences to drive innovation and excellence in every project we undertake.</p>
             </div>
 
@@ -95,6 +82,8 @@ const TeamGridSection = () => {
                     >
                         <div
                             className="team-grid-avatar"
+                            role="img"
+                            aria-label={`Photo of ${member.name}, ${member.role}`}
                             style={{ backgroundImage: `url(${member.image})` }}
                         ></div>
                         <h3 className="team-grid-name">{member.name}</h3>

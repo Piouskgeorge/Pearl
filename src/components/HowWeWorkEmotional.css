@@ -1,5 +1,5 @@
 :root {
-    --pearl-base: #FDFBF7;
+    --pearl-base: #FFFFFF;
     --pearl-deep: #F5F1E8;
     --pearl-shadow: rgba(0, 0, 0, 0.02);
     --pearl-glow: rgba(255, 245, 235, 0.9);
@@ -9,7 +9,7 @@
     --pearl-accent: #D4AF37;
     --pearl-warmth: #F8F0E7;
     --pearl-line: #E5D9D0;
-    --pearl-grid: rgba(210, 190, 170, 0.08);
+    --pearl-grid: rgba(0, 0, 0, 0.03);
 
     /* Micic Palette */
     --micic-line-base: #E5D9D0;
@@ -107,7 +107,8 @@
     margin-bottom: 24px;
 }
 
-.entry-portal .sub />.entry-portal .micic-mono {
+.entry-portal .sub,
+.entry-portal .micic-mono {
     color: #8B7A6B;
     opacity: 0.6;
 }

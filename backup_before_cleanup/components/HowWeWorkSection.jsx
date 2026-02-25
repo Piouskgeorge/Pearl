@@ -6,8 +6,8 @@ import './HowWeWorkSection.css';
 const steps = [
     {
         num: "01",
-        title: "Research & Strategy",
-        desc: "We don't guess. We analyze market conditions, user pain points, and technical constraints to lay a foundation built on data, not assumptions.",
+        title: "Discovery & Strategy",
+        desc: "We begin by understanding your business goals, technical requirements, and growth vision. Through deep consultation and structured research, we identify the right opportunities to create measurable impact.",
         effort: "Strategic Alignment",
         progress: 85,
         align: "left",
@@ -15,8 +15,8 @@ const steps = [
     },
     {
         num: "02",
-        title: "Planning & Architecture",
-        desc: "Laying the structural blueprint. We architect scalable databases, define API contracts, and design cloud infrastructure meant to last years.",
+        title: "Architecture & Planning",
+        desc: "We design scalable system architecture, user flows, and technology stacks tailored for performance, security, and long-term expansion — before a single line of code is written.",
         effort: "Structural Precision",
         progress: 95,
         align: "right",
@@ -24,8 +24,8 @@ const steps = [
     },
     {
         num: "03",
-        title: "UI/UX Design",
-        desc: "Pixel-perfect, premium interfaces. We blend cinematic aesthetics with frictionless user experiences to elevate your brand perception.",
+        title: "Design & Experience",
+        desc: "Our team crafts intuitive interfaces and premium digital experiences that balance usability with brand identity — every interaction designed to build trust and drive engagement.",
         effort: "Design Detail",
         progress: 100,
         align: "left",
@@ -33,8 +33,8 @@ const steps = [
     },
     {
         num: "04",
-        title: "Development",
-        desc: "Clean, modular code engineered by senior developers. We build robust systems that perform flawlessly under heavy loads.",
+        title: "Development & Integration",
+        desc: "We build robust platforms using modern technologies, integrating APIs, AI systems, and automation pipelines to create seamless, high-performance functionality at scale.",
         effort: "Engineering Complexity",
         progress: 90,
         align: "right",
@@ -43,7 +43,7 @@ const steps = [
     {
         num: "05",
         title: "Testing & Optimization",
-        desc: "Rigorous QA protocols, performance profiling, and security audits ensure the product is bulletproof before it reaches your users.",
+        desc: "Every product undergoes rigorous QA, performance profiling, and security audits. We stress-test edge cases so your users only experience the final, polished result.",
         effort: "Strict Validation",
         progress: 95,
         align: "left",
@@ -51,8 +51,8 @@ const steps = [
     },
     {
         num: "06",
-        title: "Launch & Support",
-        desc: "Seamless deployment and continuous monitoring. Our dedication doesn't end at launch; we ensure long-term stability and growth.",
+        title: "Launch & Growth",
+        desc: "After deployment, we continue to optimize, monitor, and scale your systems. Our commitment extends beyond go-live — we stay to ensure long-term stability and business growth.",
         effort: "Unwavering Dedication",
         progress: 100,
         align: "right",
@@ -173,7 +173,7 @@ const HowWeWorkSection = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.8, delay: 0.2 }}
                     >
-                        We treat your product as our own. Our bespoke process ensures your brand's vision is meticulously crafted into a premium digital experience, combining elegance with engineering perfection.
+                        Every engagement follows a structured, transparent process designed to eliminate uncertainty and deliver results. From strategy to deployment — you always know what’s happening and why.
                     </motion.p>
                 </div>
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import heroDashboardImg from '../images/case-studies/hero_dashboard.png';
 
 const containerVariants = {
     hidden: {},
@@ -66,31 +67,40 @@ const LegacyHeroSection = () => {
                     <motion.img
                         whileHover={{ scale: 1.05 }}
                         transition={{ duration: 0.5, ease: "easeInOut" }}
-                        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80&fit=crop"
-                        alt="Kripio Neural Banking OS"
+                        src={heroDashboardImg}
+                        alt="Kripio Intelligent Operations Platform — dashboard screenshot"
+                        loading="lazy"
+                        decoding="async"
                         style={{
                             width: '100%',
                             height: '100%',
                             objectFit: 'cover',
-                            opacity: 0.6,
+                            objectPosition: 'center top',
                             display: 'block'
                         }}
                     />
+                    {/* Gradient overlay so text reads cleanly without killing image quality */}
+                    <div style={{
+                        position: 'absolute',
+                        inset: 0,
+                        background: 'linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.3) 55%, rgba(0,0,0,0) 100%)',
+                        pointerEvents: 'none'
+                    }} />
                 </div>
 
                 {/* Bottom Left Content (Inside Card) */}
                 <div style={{ position: 'absolute', bottom: '40px', left: '40px', zIndex: 1, maxWidth: '600px', paddingRight: '40px' }}>
                     <div style={{ fontSize: '14px', color: '#FFFFFF', fontWeight: 600, marginBottom: '8px', opacity: 0.9 }}>
-                        Enterprise FinTech · AI-Powered Core System
+                        AI-Powered Business Automation System
                     </div>
                     <div style={{ fontSize: '32px', color: '#FFFFFF', fontWeight: 600, marginBottom: '16px', lineHeight: 1.2 }}>
-                        Kripio Neural Banking OS
+                        Kripio Intelligent Operations Platform
                     </div>
                     <div style={{ fontSize: '16px', color: '#FFFFFF', opacity: 0.8, lineHeight: 1.6, marginBottom: '24px' }}>
-                        A legacy bank trusted us with everything. We rebuilt their entire core infrastructure — real-time fraud detection, AI-driven lending decisions, and customer intelligence that cut operational costs by 67%. The system now processes 2M+ daily transactions without a single downtime incident since launch.
+                        We engineered a unified digital platform that connects workflows, automates repetitive processes, and delivers real-time operational insights across departments. The system improved execution speed, reduced manual workload, and enabled smarter decision-making through intelligent automation and analytics.
                     </div>
                     <div style={{ fontSize: '12px', color: '#FFFFFF', opacity: 0.6, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                        AI Agents · FinTech · React · Node.js
+                        AI · Automation · Web Platform · Analytics · Integration
                     </div>
                 </div>
 

@@ -1,16 +1,14 @@
 import React, { useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import img1 from '../images2/1.avif';
+import img2 from '../images2/2.jpg';
+import img3 from '../images2/3.png';
+import img4 from '../images2/4.webp';
+import img5 from '../images2/5.jpg';
+import img6 from '../images2/6.jpg';
+import img7 from '../images2/7.jpg';
 
-const images = [
-    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=600",
-    "https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&q=80&w=600",
-    "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=600",
-    "https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=600",
-    "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&q=80&w=600",
-    "https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?auto=format&fit=crop&q=80&w=600",
-    "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=600",
-    "https://images.unsplash.com/photo-1572283088921-26792f392dd8?auto=format&fit=crop&q=80&w=600",
-];
+const images = [img1, img2, img3, img4, img5, img6, img7];
 
 const PixelCarouselSection = ({ setCurrentPage }) => {
     const containerRef = useRef(null);
@@ -89,7 +87,7 @@ const PixelCarouselSection = ({ setCurrentPage }) => {
                     margin: '0 0 24px 0',
                     lineHeight: 1
                 }}>
-                    Every Pixel Clicked.
+                    Inspired Us to Build Kripio
                 </h1>
 
                 <p style={{
@@ -100,7 +98,7 @@ const PixelCarouselSection = ({ setCurrentPage }) => {
                     maxWidth: '600px',
                     fontWeight: 400
                 }}>
-                    Proof that the details matter. Every interface we ship is crafted pixel by pixel — because the products people love are built by teams who refuse to accept 'good enough'.
+                    Great companies start with vision and the courage to solve real problems. That same belief inspired us to build Kripio — creating smart digital solutions that help businesses grow and move forward with confidence.
                 </p>
 
                 {/* Button */}
@@ -183,7 +181,9 @@ const PixelCarouselSection = ({ setCurrentPage }) => {
                         >
                             <img
                                 src={img}
-                                alt={`Gallery image ${i}`}
+                                alt={`Kripio inspiration — leader ${i + 1}`}
+                                loading="lazy"
+                                decoding="async"
                                 style={{
                                     width: '100%',
                                     height: '100%',

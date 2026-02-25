@@ -50,9 +50,8 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    mix-blend-mode: multiply;
-    /* Helps blend dummy image with gray bg */
-    opacity: 0.8;
+    object-position: center top;
+    display: block;
 }
 
 .card-arrow-btn {
@@ -72,6 +71,32 @@
 
 .card-arrow-btn:hover {
     background: #FFFFFF;
+}
+
+/* Mobile responsive card layout */
+@media (max-width: 768px) {
+    .portfolio-grid-section {
+        padding: 72px 24px;
+    }
+
+    .portfolio-stack-container {
+        padding-bottom: 40px;
+    }
+
+    .project-card-container > div {
+        flex-direction: column !important;
+    }
+
+    .image-wrapper {
+        border-left: none !important;
+        border-top: 1px solid rgba(0,0,0,0.04);
+        min-height: 240px !important;
+        aspect-ratio: 16/9;
+    }
+
+    .card-info {
+        padding: 36px 28px !important;
+    }
 }
 
 .card-info {

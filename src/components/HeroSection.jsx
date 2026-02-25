@@ -19,8 +19,7 @@ const HeroSection = ({ setCurrentPage }) => {
     <motion.section
       variants={containerVariants}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-100px" }}
+      animate="visible"
       className="hero-section"
       style={{
         width: '100%',
@@ -35,10 +34,9 @@ const HeroSection = ({ setCurrentPage }) => {
         overflow: 'hidden'
       }}
     >
-      {/* Ambient Animation */}
-      <motion.div
-        animate={{ scale: [1, 1.2, 1] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+      {/* Ambient blobs — CSS animated for better performance */}
+      <div
+        className="ambient-blob"
         style={{
           position: 'absolute',
           top: '20%',
@@ -49,12 +47,12 @@ const HeroSection = ({ setCurrentPage }) => {
           backgroundColor: 'rgba(0,0,0,0.03)',
           filter: 'blur(80px)',
           pointerEvents: 'none',
-          zIndex: 0
+          zIndex: 0,
+          animationDelay: '0s',
         }}
       />
-      <motion.div
-        animate={{ scale: [1, 1.2, 1] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 4 }}
+      <div
+        className="ambient-blob"
         style={{
           position: 'absolute',
           bottom: '20%',
@@ -65,7 +63,8 @@ const HeroSection = ({ setCurrentPage }) => {
           backgroundColor: 'rgba(0,0,0,0.02)',
           filter: 'blur(80px)',
           pointerEvents: 'none',
-          zIndex: 0
+          zIndex: 0,
+          animationDelay: '4s',
         }}
       />
 
@@ -168,7 +167,7 @@ const HeroSection = ({ setCurrentPage }) => {
           </motion.div>
 
           <motion.div
-            onClick={() => setCurrentPage('work')}
+            onClick={() => setCurrentPage('services')}
             whileHover={{ scale: 1.04, y: -2, backgroundColor: 'rgba(0,0,0,0.05)' }}
             whileTap={{ scale: 0.96 }}
             transition={{ type: "spring", stiffness: 400, damping: 10 }}
@@ -185,7 +184,7 @@ const HeroSection = ({ setCurrentPage }) => {
               cursor: 'pointer'
             }}
           >
-            View Our Work
+            Our Services
           </motion.div>
         </motion.div>
 

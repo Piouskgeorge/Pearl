@@ -58,15 +58,15 @@ const Layer01 = ({ scrollProgress }) => {
                             style={{ x: useTransform(scrollProgress, [0, 1], [0, 20]) }}
                         />
                     </div>
-                    <div className="micic-mono">3:47 AM</div>
+                    <div className="micic-mono">3:47 AM — BEFORE WE BUILD ANYTHING</div>
                 </div>
 
                 <h2 className="micic-h2" style={{ marginBottom: '24px', fontSize: '32px' }}>
-                    The Night We Understood
+                    The Night We Understood Your Business
                 </h2>
 
                 <p className="micic-text" style={{ marginBottom: '40px' }}>
-                    We read every word about your brand. Every review. Every competitor. Every dream you've ever whispered.
+                    We read every word your market has ever said. Every review. Every complaint. Every untapped gap. We don't guess. We go deep — until the strategy writes itself.
                 </p>
 
                 <div className="data-dash-container">
@@ -81,7 +81,7 @@ const Layer01 = ({ scrollProgress }) => {
                         />
                     ))}
                 </div>
-                <div className="micic-mono" style={{ marginTop: '16px', opacity: 0.5 }}>247 dimensions analyzed</div>
+                <div className="micic-mono" style={{ marginTop: '16px', opacity: 0.5 }}>247 data points. Zero assumptions.</div>
             </div>
 
             <div style={{ position: 'relative', height: '100%', minHeight: '300px' }}>
@@ -97,8 +97,8 @@ const Layer01 = ({ scrollProgress }) => {
                         transition={{ duration: 2, ease: "easeInOut" }}
                     />
                 </svg>
-                <HumanDot size={4} x="50%" y="50%" title="Core Insight" text="The moment we found the gap in your market's emotional landscape." />
-                <HumanDot size={3} x="25%" y="35%" title="Sentiment Shift" text="Analyzing 1,284 touchpoints." />
+                <HumanDot size={4} x="50%" y="50%" title="Core Insight" text="The moment we identified your market's underserved pain point." />
+                <HumanDot size={3} x="25%" y="35%" title="Market Signal" text="Mapping 1,284 real customer touchpoints." />
             </div>
         </div>
     );
@@ -112,18 +112,18 @@ const Layer02 = ({ scrollProgress }) => {
         <div className="layer-box" style={{ direction: 'rtl' }}>
             <div style={{ direction: 'ltr' }}>
                 <div className="layer-header">
-                    <div className="micic-mono">DAWN BREAKS — 5:23 AM</div>
+                    <div className="micic-mono">5:23 AM — BEFORE THE FIRST LINE OF CODE</div>
                 </div>
                 <h2 className="micic-h2" style={{ marginBottom: '24px', fontSize: '32px' }}>
-                    The Blueprint of Trust
+                    The Architecture of Certainty
                 </h2>
                 <p className="micic-text">
-                    Before we build anything, we build certainty. Every decision mapped. Every path planned. Trust isn't given. It's architected.
+                    Successful products start with a decision map, not a mood board. We architect your system's structure, user flows, and scalability plan before a single keyboard is touched.
                 </p>
                 <div style={{ marginTop: '40px' }}>
-                    <div className="micic-mono" style={{ marginBottom: '8px' }}>[ ∘ ] Strategy Grid • 6 Threads</div>
-                    <div className="micic-mono" style={{ marginBottom: '8px' }}>[ ∘ ] User Paths • 9 Journeys</div>
-                    <div className="micic-mono">[ ∘ ] Risk Mitigation • 23 Safeguards</div>
+                    <div className="micic-mono" style={{ marginBottom: '8px' }}>[ ∘ ] Product Strategy • 6 Defined Pillars</div>
+                    <div className="micic-mono" style={{ marginBottom: '8px' }}>[ ∘ ] User Journeys • 9 Critical Flows</div>
+                    <div className="micic-mono">[ ∘ ] Risk Architecture • 23 Safeguards</div>
                 </div>
             </div>
 
@@ -145,13 +145,13 @@ const Layer03 = () => {
         <div className="layer-box">
             <div>
                 <div className="layer-header">
-                    <div className="micic-mono">10:22 AM — GOLDEN HOUR</div>
+                    <div className="micic-mono">10:22 AM — THE DESIGN PHASE</div>
                 </div>
                 <h2 className="micic-h2" style={{ marginBottom: '24px', fontSize: '32px' }}>
-                    The Hour of Beauty
+                    Interface That Converts
                 </h2>
                 <p className="micic-text">
-                    This is where we fall in love with your vision. Every color chosen with intention. Every pixel placed with care. Beauty is not decoration. Beauty is respect for the user.
+                    Design isn't decoration. It's the difference between a user who stays and one who leaves. We craft interfaces that guide attention, build trust, and drive action — before a single word is read.
                 </p>
             </div>
 
@@ -177,30 +177,33 @@ const Layer04 = () => {
         <div className="layer-box" style={{ direction: 'rtl' }}>
             <div style={{ direction: 'ltr' }}>
                 <div className="layer-header">
-                    <div className="micic-mono">6:47 PM — SILENT BUILD</div>
+                    <div className="micic-mono">6:47 PM — THE BUILD</div>
                 </div>
                 <h2 className="micic-h2" style={{ marginBottom: '24px', fontSize: '32px' }}>
-                    Code as Calligraphy
+                    Code Without Shortcuts
                 </h2>
                 <p className="micic-text">
-                    The office empties. We stay. Lines become functions. Functions become features. Features become your vision. What you'll never see: the hours we give for free.
+                    Senior engineers. Clean architecture. Every function written to perform for years, not months. You'll never see the internals — but you'll feel the difference the moment it loads.
                 </p>
-                <div className="micic-mono" style={{ marginTop: '24px', opacity: 0.5 }}>12,847 lines of care</div>
+                <div className="micic-mono" style={{ marginTop: '24px', opacity: 0.5 }}>12,847 lines of engineered precision</div>
             </div>
 
             <div className="code-poetry" style={{ direction: 'ltr' }}>
-                <div><span className="code-function">function</span> create() {'{'}</div>
-                <div style={{ paddingLeft: '20px' }} className="code-comment">// 3:47 AM — first spark</div>
-                <div style={{ paddingLeft: '20px' }}><span className="code-function">let</span> understanding = ∞;</div>
+                <div><span className="code-function">const</span> kripio = {'{'}</div>
+                <div style={{ paddingLeft: '20px' }} className="code-comment">// Blueprint for client success</div>
+                <div style={{ paddingLeft: '20px' }}><span className="code-function">mission:</span> <span className="code-comment">"Build products that outlast trends"</span>,</div>
                 <br />
-                <div style={{ paddingLeft: '20px' }}><span className="code-function">while</span>(!perfect) {'{'}</div>
-                <div style={{ paddingLeft: '40px' }}>iterate();</div>
-                <div style={{ paddingLeft: '40px' }}>refine();</div>
-                <div style={{ paddingLeft: '40px' }}>fallInLoveAgain();</div>
+                <div style={{ paddingLeft: '20px' }}><span className="code-function">plan:</span> <span className="code-function">async</span> (client) =&gt; {'{'}</div>
+                <div style={{ paddingLeft: '40px' }}><span className="code-function">await</span> understand(client.vision);</div>
+                <div style={{ paddingLeft: '40px' }}><span className="code-function">await</span> architect(solution);</div>
+                <div style={{ paddingLeft: '40px' }}><span className="code-function">await</span> build(withPrecision);</div>
+                <div style={{ paddingLeft: '40px' }}><span className="code-function">await</span> test(everyEdgeCase);</div>
+                <div style={{ paddingLeft: '40px' }}><span className="code-function">await</span> launch(onTime);</div>
+                <div style={{ paddingLeft: '40px' }}><span className="code-function">return</span> success; <span className="code-comment">// guaranteed</span></div>
                 <div style={{ paddingLeft: '20px' }}>{'}'}</div>
+                <div>{'}'};</div>
                 <br />
-                <div style={{ paddingLeft: '20px' }}><span className="code-function">return</span> pearl;</div>
-                <div>{'}'}</div>
+                <div className="code-comment">// Result: your product. your growth. our obsession.</div>
             </div>
         </div>
     );
@@ -211,13 +214,13 @@ const Layer05 = () => {
         <div className="layer-box">
             <div>
                 <div className="layer-header">
-                    <div className="micic-mono">2:13 AM — WITCHING HOUR</div>
+                    <div className="micic-mono">2:13 AM — THE STRESS TEST</div>
                 </div>
                 <h2 className="micic-h2" style={{ marginBottom: '24px', fontSize: '32px' }}>
-                    The Night Guardians
+                    Every Edge. Every Break. Every Fix.
                 </h2>
                 <p className="micic-text">
-                    While you sleep, we protect. Every edge case hunted. Every vulnerability found. Every flaw eliminated. We break it at midnight so it's unbreakable at noon.
+                    We attack our own work before your users do. Every edge case exposed. Every vulnerability sealed. Every failure simulated at 2 AM — so nothing fails at launch.
                 </p>
             </div>
 
@@ -264,13 +267,13 @@ const Layer06 = () => {
         <div className="layer-box" style={{ direction: 'rtl', border: '0.5px solid var(--micic-line-accent)' }}>
             <div style={{ direction: 'ltr' }}>
                 <div className="layer-header" style={{ borderBottomColor: 'var(--micic-line-accent)' }}>
-                    <div className="micic-mono" style={{ color: 'var(--micic-line-accent)' }}>5:48 AM — DAWN</div>
+                    <div className="micic-mono" style={{ color: 'var(--micic-line-accent)' }}>5:48 AM — GO LIVE</div>
                 </div>
                 <h2 className="micic-h2" style={{ marginBottom: '24px', fontSize: '32px' }}>
-                    The Gift of Dawn
+                    Launched. Monitored. Backed.
                 </h2>
                 <p className="micic-text">
-                    Dawn breaks. Your pearl is ready. What started as an idea is now something precious. Something that will outlast us. We don't leave at launch. We stay to watch it gleam.
+                    Your product goes live. Our commitment doesn't. We monitor, stabilize, and optimize through the critical weeks post-launch — because the most important phase begins the day you ship.
                 </p>
             </div>
 
@@ -383,7 +386,7 @@ const HowWeWorkEmotional = ({ setCurrentPage }) => {
                     viewport={{ once: true }}
                     transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
                 >
-                    We don't count hours.<br />We collect moments.
+                    We don't log hours.<br />We deliver results.
                 </motion.h1>
                 <motion.div
                     className="micic-mono"
@@ -391,7 +394,7 @@ const HowWeWorkEmotional = ({ setCurrentPage }) => {
                     whileInView={{ opacity: 1 }}
                     transition={{ delay: 1 }}
                 >
-                    2,847 HOURS OF OBSESSION. VISUALIZED.
+                    4,200+ HOURS OF PRECISION. VISUALIZED.
                 </motion.div>
 
                 {/* Minimalist graph silhouette */}
@@ -421,8 +424,8 @@ const HowWeWorkEmotional = ({ setCurrentPage }) => {
 
             {/* Cumulative CTA */}
             <section className="cumulative-section">
-                <div className="micic-mono" style={{ marginBottom: '24px' }}>CUMULATIVE EMOTION METRIC</div>
-                <div className="micic-h3" style={{ fontSize: '32px' }}>1,847 layers of care visualized</div>
+                <div className="micic-mono" style={{ marginBottom: '24px' }}>THE FULL PICTURE</div>
+                <div className="micic-h3" style={{ fontSize: '32px' }}>Six phases. One obsessive standard.</div>
 
                 <motion.div
                     className="cumulative-value"
@@ -431,15 +434,15 @@ const HowWeWorkEmotional = ({ setCurrentPage }) => {
                     viewport={{ once: true }}
                     transition={{ duration: 1, delay: 0.2 }}
                 >
-                    Priceless.
+                    Delivered.
                 </motion.div>
 
                 <div className="micic-text" style={{ maxWidth: '600px', fontStyle: 'italic' }}>
-                    Because some things matter more than contracts. This is a confession of obsession. Visualized with surgical precision. Wrapped in human warmth.
+                    Not every agency shows you the work behind the work. We do. This is what it costs to build something worth building — and why our clients come back.
                 </div>
 
                 <div className="cumulative-btn" onClick={() => setCurrentPage?.('contact')}>
-                    Start the Journey
+                    Start Your Project
                 </div>
             </section>
 

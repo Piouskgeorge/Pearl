@@ -73,10 +73,10 @@ const ValueCard = ({ index, title, description, delay }) => {
 };
 
 const values = [
-    { title: 'Craft Over Speed', description: 'We write code like architects lay foundations \u2014 with deep intention. Every component, every API, every UI interaction is designed to last years, not sprints.' },
-    { title: 'Radical Precision', description: "Data-driven decisions and pixel-perfect execution across every touchpoint. We don't approximate. We measure, iterate, and perfect." },
-    { title: 'Deep Partnership', description: 'We embed into your domain rather than working from the outside. Your problems become our problems, and your wins become our wins.' },
-    { title: 'Perpetual Innovation', description: 'We stay at the frontier \u2014 not for novelty, but because cutting-edge AI and architecture is what keeps our clients ahead of markets that never stop moving.' },
+    { title: 'Craft Over Speed', description: 'We build every product as if our name depends on it — because it does. Clean architecture, tested code, and deliberate design decisions that hold up under real-world pressure.' },
+    { title: 'Outcomes, Not Output', description: "We don't measure success by lines of code or screens delivered. We measure it by the impact on your business — growth, efficiency, conversion, and retention." },
+    { title: 'True Partnership', description: 'We embed into your goals, not just your backlog. Your deadlines, your users, your market — we treat them as our own from day one until long after launch.' },
+    { title: 'Always at the Frontier', description: 'AI agents, modern web systems, and intelligent automation — we stay ahead of the curve not for novelty, but because the right tools give our clients an unfair advantage.' },
 ];
 
 const containerVariants = {
@@ -99,24 +99,24 @@ const AboutPage = ({ setCurrentPage }) => {
         >
             <div style={{ maxWidth: '800px', margin: '0 auto', padding: '0 40px', textAlign: 'center' }}>
                 <motion.div variants={itemVariants} style={{ fontSize: '13px', fontWeight: 600, color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '24px' }}>
-                    About Us
+                    Who We Are
                 </motion.div>
                 <motion.h1 variants={itemVariants} style={{ fontSize: 'clamp(40px, 6vw, 80px)', fontWeight: 500, letterSpacing: '-0.03em', margin: '0 0 40px 0', lineHeight: 1.1 }}>
-                    We are Kripio.
+                    Built by Kripio.
                 </motion.h1>
                 <motion.p variants={itemVariants} style={{ fontSize: '20px', color: '#6B7280', lineHeight: 1.6, marginBottom: '80px' }}>
-                    A strategic technology partner for companies building at the edge of what's possible \u2014 where AI, design, and engineering meet without compromise.
+                    We are a focused technology team building web platforms, mobile apps, and AI agents for founders, startups, and businesses that refuse to settle for average digital products.
                 </motion.p>
             </div>
 
             <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 40px', marginBottom: '120px' }}>
                 <div style={{ marginBottom: '64px', textAlign: 'center' }}>
                     <RevealLine>
-                        <span style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9CA3AF' }}>Core Principles</span>
+                        <span style={{ fontSize: '13px', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9CA3AF' }}>What We Stand For</span>
                     </RevealLine>
                     <RevealLine delay={0.08} style={{ marginTop: '16px' }}>
                         <h2 style={{ fontSize: 'clamp(32px, 4vw, 56px)', fontWeight: 500, letterSpacing: '-0.03em', color: '#000000', lineHeight: 1.1, margin: 0 }}>
-                            Four things we never compromise on.
+                            Four principles that shape every decision.
                         </h2>
                     </RevealLine>
                 </div>
@@ -129,7 +129,7 @@ const AboutPage = ({ setCurrentPage }) => {
 
             <div style={{ maxWidth: '800px', margin: '0 auto', padding: '0 40px', textAlign: 'center' }}>
                 <motion.h2 variants={itemVariants} style={{ fontSize: '32px', fontWeight: 500, color: '#000000', marginBottom: '24px', letterSpacing: '-0.02em' }}>
-                    A team of senior engineers, AI researchers, and design thinkers \u2014 united by a single standard: excellence.
+                    A tight-knit team of developers, designers, and AI engineers — working with one standard: ship work that actually moves the needle.
                 </motion.h2>
 
                 <motion.div variants={itemVariants} style={{ marginTop: '64px' }}>
@@ -139,7 +139,7 @@ const AboutPage = ({ setCurrentPage }) => {
                         whileTap={{ scale: 0.98 }}
                         style={{ padding: '16px 32px', backgroundColor: '#000000', color: '#FFFFFF', borderRadius: '99px', fontSize: '16px', fontWeight: 500, cursor: 'pointer', border: 'none' }}
                     >
-                        Work with us \u2192
+                        Start a conversation →
                     </motion.button>
                 </motion.div>
             </div>

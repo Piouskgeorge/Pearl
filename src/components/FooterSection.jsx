@@ -67,14 +67,14 @@ const FooterSection = ({ setCurrentPage }) => {
                             >
                                 <span className="footer-cta-text" style={{ color: '#000000', fontWeight: 500 }}>Start a Project →</span>
                             </motion.div>
-                        <span style={{ color: '#9CA3AF', fontSize: '14px' }}>No pitch. No pressure. Just a real conversation.</span>
+                            <span style={{ color: '#9CA3AF', fontSize: '14px' }}>No pitch. No pressure. Just a real conversation.</span>
                         </motion.div>
                     </div>
 
                     {/* Right Content */}
                     <div className="right-content" style={{ display: 'flex', gap: '80px', paddingTop: '40px' }}>
                         <div className="navigation-menu" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                            {['Home', 'Work', 'Services', 'Process', 'About', 'Contact'].map((item) => (
+                            {['Home', 'Services', 'Process', 'About', 'Contact'].map((item) => (
                                 <motion.div
                                     key={item}
                                     className="nav-link"
@@ -89,17 +89,24 @@ const FooterSection = ({ setCurrentPage }) => {
                         </div>
 
                         <div className="social-menu" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                            {['Twitter/X', 'LinkedIn', 'Dribbble'].map((item) => (
-                                <motion.div
-                                    key={item}
+                            {[
+                                { name: 'Twitter/X', url: 'https://twitter.com/kripio' },
+                                { name: 'LinkedIn', url: 'https://linkedin.com/company/kripio' },
+                                { name: 'Dribbble', url: 'https://dribbble.com/kripio' },
+                            ].map((item) => (
+                                <motion.a
+                                    key={item.name}
+                                    href={item.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     className="social-link"
                                     variants={itemVariants}
-                                    style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#FFFFFF', opacity: 0.8, cursor: 'pointer', fontSize: '15px' }}
+                                    style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#FFFFFF', opacity: 0.8, cursor: 'pointer', fontSize: '15px', textDecoration: 'none' }}
                                     whileHover={{ opacity: 1, x: 4 }}
                                 >
-                                    <span>{item}</span>
+                                    <span>{item.name}</span>
                                     <ArrowUpRight size={14} color="#FFFFFF" strokeWidth={2} />
-                                </motion.div>
+                                </motion.a>
                             ))}
                         </div>
                     </div>
@@ -113,11 +120,11 @@ const FooterSection = ({ setCurrentPage }) => {
                     style={{ borderTop: '1px solid rgba(255,255,255,0.1)', marginTop: '80px', paddingTop: '32px', display: 'flex', justifyContent: 'space-between', color: '#9CA3AF', fontSize: '14px' }}
                 >
                     <div className="copyright">
-                        © 2026 Kripio. All rights reserved.
+                        © {new Date().getFullYear()} Kripio. All rights reserved.
                     </div>
 
                     <div className="footer-badge" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <span className="footer-made-in-framer">Kripio Studio™ — Built with precision.</span>
+                        <span className="footer-made-in-framer">Kripio — Built with precision.</span>
                     </div>
                 </motion.div>
 

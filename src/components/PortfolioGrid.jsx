@@ -2,23 +2,34 @@ import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import './PortfolioGrid.css';
+import caseStudy1Img from '../images/case-studies/case_study_1.png';
+import caseStudy2Img from '../images/case-studies/case_study_2.png';
+import caseStudy3Img from '../images/case-studies/case_study_3.png';
 
 const projects = [
     {
         id: 1,
-        client: "HealthTech Innovations",
-        title: "HealthOS — Telemedicine Platform",
-        description: "End-to-end telemedicine platform with AI-assisted diagnostics, real-time video, and EHR integration.",
-        tags: "Mobile · AI · Healthcare",
-        image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80&fit=crop"
+        client: "Enterprise Process Optimization",
+        title: "Smart Workflow Automation System",
+        description: "We developed an intelligent automation environment that streamlined operations across multiple teams, eliminating manual coordination and significantly improving efficiency and accuracy.",
+        tags: "AI · Automation · Integration",
+        image: caseStudy1Img
     },
     {
         id: 2,
-        client: "Global Retail Group",
-        title: "RetailIQ — Commerce Intelligence",
-        description: "AI-driven personalization engine and inventory forecasting platform serving 2M+ monthly active users.",
-        tags: "AI/ML · E-Commerce · Scale",
-        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80&fit=crop"
+        client: "High-Performance Digital Infrastructure",
+        title: "Scalable Web Platform Architecture",
+        description: "A modern web ecosystem built for scalability, performance, and reliability, capable of supporting high user traffic while maintaining seamless experience.",
+        tags: "Web · Performance · Cloud",
+        image: caseStudy2Img
+    },
+    {
+        id: 3,
+        client: "Real-Time Decision Intelligence",
+        title: "Business Intelligence & Analytics Suite",
+        description: "An advanced analytics platform that converts complex business data into clear, actionable insights through interactive dashboards and predictive intelligence.",
+        tags: "Analytics · Dashboard · AI",
+        image: caseStudy3Img
     }
 ];
 
@@ -95,9 +106,11 @@ const PortfolioGrid = () => {
                                 <div className="image-wrapper" style={{ flex: '1.2', borderLeft: '1px solid rgba(0,0,0,0.04)', borderRadius: 0, overflow: 'hidden', position: 'relative' }}>
                                     <motion.img
                                         src={project.image}
-                                        alt={project.title}
+                                        alt={`${project.title} — case study screenshot`}
                                         className="project-dummy-img"
-                                        style={{ objectFit: 'cover', width: '100%', height: '100%', minHeight: '400px' }}
+                                        loading="lazy"
+                                        decoding="async"
+                                        style={{ objectFit: 'cover', objectPosition: 'center top', width: '100%', height: '100%', minHeight: '400px' }}
                                         whileHover={{ scale: 1.05 }}
                                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                                     />

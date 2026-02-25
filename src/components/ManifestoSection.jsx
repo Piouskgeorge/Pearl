@@ -2,9 +2,9 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 const lines = [
-    { text: "Great products don't just work.",  dim: true },
+    { text: "Great products don't just work.", dim: true },
     { text: "They make people feel something.", dim: true },
-    { text: "We build both.",                   dim: false },
+    { text: "We build both.", dim: false },
 ];
 
 const ManifestoSection = () => {
@@ -16,7 +16,7 @@ const ManifestoSection = () => {
             style={{
                 width: '100%',
                 minHeight: '85vh',
-                backgroundColor: '#000000',
+                backgroundColor: '#FFFFFF',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
@@ -39,7 +39,7 @@ const ManifestoSection = () => {
                     width: '700px',
                     height: '350px',
                     borderRadius: '50%',
-                    background: 'radial-gradient(ellipse, rgba(255,255,255,0.05) 0%, transparent 70%)',
+                    background: 'radial-gradient(ellipse, rgba(0,0,0,0.03) 0%, transparent 70%)',
                     pointerEvents: 'none',
                 }}
             />
@@ -53,7 +53,7 @@ const ManifestoSection = () => {
                 style={{
                     width: '48px',
                     height: '1px',
-                    backgroundColor: 'rgba(255,255,255,0.2)',
+                    backgroundColor: 'rgba(0,0,0,0.1)',
                     marginBottom: '72px',
                     transformOrigin: 'left',
                     position: 'relative',
@@ -87,7 +87,7 @@ const ManifestoSection = () => {
                             fontWeight: 500,
                             lineHeight: 1.2,
                             letterSpacing: '-0.03em',
-                            color: line.dim ? 'rgba(255,255,255,0.25)' : '#FFFFFF',
+                            color: line.dim ? 'rgba(0,0,0,0.3)' : '#000000',
                             fontFamily: '"Inter", sans-serif',
                             margin: '0 0 6px 0',
                         }}
@@ -109,7 +109,7 @@ const ManifestoSection = () => {
                     fontWeight: 700,
                     letterSpacing: '0.18em',
                     textTransform: 'uppercase',
-                    color: 'rgba(255,255,255,0.2)',
+                    color: 'rgba(0,0,0,0.25)',
                     fontFamily: '"Inter", sans-serif',
                     position: 'relative',
                     zIndex: 1,
