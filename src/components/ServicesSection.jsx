@@ -63,8 +63,8 @@ const ServicesSection = ({ setCurrentPage }) => {
 
                 <div className="grid-content header-content">
                     <motion.h1 className="headline-text" variants={itemVariants}>
-                        Not every team can build what we build. We make what's technically excellent
-                        <span className="text-gray"> feel emotionally inevitable — across every product, platform, and pixel.</span>
+                        We've built things most teams said couldn't be done on that timeline.
+                        <span className="text-gray"> Web apps, mobile products, AI integrations — we know what it takes, and we get it done.</span>
                     </motion.h1>
 
                     <div className="header-cta">

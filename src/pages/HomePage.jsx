@@ -1,14 +1,13 @@
 import React from 'react';
 import HeroSection from '../components/HeroSection';
 import PixelCarouselSection from '../components/PixelCarouselSection';
-import LegacyHeroSection from '../components/LegacyHeroSection';
-import PortfolioGrid from '../components/PortfolioGrid';
 import ServicesSection from '../components/ServicesSection';
 import StorySection from '../components/StorySection';
 import WorkflowSection from '../components/WorkflowSection';
 import FooterSection from '../components/FooterSection';
-import TeamMasonrySection from '../components/TeamMasonrySection';
+import MeetOurTeamSection from '../components/MeetOurTeamSection';
 import ManifestoSection from '../components/ManifestoSection';
+import CinematicShowcase from '../components/CinematicShowcase';
 
 const HomePage = ({ setCurrentPage }) => {
     return (
@@ -17,11 +16,10 @@ const HomePage = ({ setCurrentPage }) => {
             <PixelCarouselSection setCurrentPage={setCurrentPage} />
             <StorySection setCurrentPage={setCurrentPage} />
             <ManifestoSection />
+            <CinematicShowcase />
             <ServicesSection setCurrentPage={setCurrentPage} />
             <WorkflowSection />
-            <TeamMasonrySection />
-            <LegacyHeroSection />
-            <PortfolioGrid />
+            <MeetOurTeamSection />
         </div>
     );
 };

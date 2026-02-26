@@ -54,7 +54,7 @@ const StorySection = ({ setCurrentPage }) => {
                     </h1>
 
                     <motion.p variants={itemVariants} style={{ fontSize: '16px', color: '#6B7280', maxWidth: '600px', lineHeight: 1.6, marginTop: '40px', fontFamily: '"Inter", sans-serif' }}>
-                        Kripio is not a vendor. We are the strategic partner you call when it has to be right — not just good. We embed in your world, understand your domain at depth, and build solutions that outlast every trend.
+                        Kripio is not a vendor. We are the strategic partner you call when it has to be right not just good. We embed in your world, understand your domain at depth, and build solutions that outlast every trend.
                     </motion.p>
 
                     <motion.p variants={itemVariants} style={{ fontSize: '16px', color: '#6B7280', maxWidth: '600px', lineHeight: 1.6, marginTop: '20px', fontFamily: '"Inter", sans-serif' }}>

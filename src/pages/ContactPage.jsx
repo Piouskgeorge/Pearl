@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import ContactForm from '../components/ContactForm';
 
 const containerVariants = {
     hidden: {},
@@ -46,39 +47,9 @@ const ContactPage = ({ setCurrentPage }) => {
                         Tell us about your project. We'll respond within 24 hours.
                     </motion.p>
 
-                    <motion.form variants={itemVariants} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }} onSubmit={(e) => e.preventDefault()}>
-                        <div style={{ display: 'flex', gap: '24px' }}>
-                            <input type="text" placeholder="Name" style={inputStyle} />
-                            <input type="text" placeholder="Company" style={inputStyle} />
-                        </div>
-                        <input type="email" placeholder="Email" style={inputStyle} />
-                        <select style={{ ...inputStyle, appearance: 'none', color: '#6B7280' }}>
-                            <option>Web Development</option>
-                            <option>App Development</option>
-                            <option>AI Agents</option>
-                        
-                        </select>
-                        <textarea placeholder="Message" rows={6} style={{ ...inputStyle, resize: 'vertical' }}></textarea>
-
-                        <motion.button
-                            whileHover={{ scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                            style={{
-                                padding: '16px 32px',
-                                backgroundColor: '#000000',
-                                color: '#FFFFFF',
-                                borderRadius: '99px',
-                                fontSize: '16px',
-                                fontWeight: 500,
-                                cursor: 'pointer',
-                                alignSelf: 'flex-start',
-                                marginTop: '16px',
-                                border: 'none'
-                            }}
-                        >
-                            Send Message →
-                        </motion.button>
-                    </motion.form>
+                    <motion.div variants={itemVariants}>
+                        <ContactForm />
+                    </motion.div>
                 </div>
 
                 {/* Right Side: Info */}

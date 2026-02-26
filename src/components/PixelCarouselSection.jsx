@@ -8,7 +8,15 @@ import img5 from '../images2/5.jpg';
 import img6 from '../images2/6.jpg';
 import img7 from '../images2/7.jpg';
 
-const images = [img1, img2, img3, img4, img5, img6, img7];
+const images = [
+    { src: img1, objectPosition: 'center 5%' }, // Rubin
+    { src: img2, objectPosition: 'center 5%' }, // Pious George
+    { src: img3, objectPosition: 'center 25%' }, // Krishna / Swiggy
+    { src: img4, objectPosition: 'center 15%' }, // Group Kavin
+    { src: img5, objectPosition: 'center 15%' },
+    { src: img6, objectPosition: 'center 15%' },
+    { src: img7, objectPosition: 'center 15%' }
+];
 
 const PixelCarouselSection = ({ setCurrentPage }) => {
     const containerRef = useRef(null);
@@ -163,7 +171,7 @@ const PixelCarouselSection = ({ setCurrentPage }) => {
                     }}
                     className="hide-scroll"
                 >
-                    {images.map((img, i) => (
+                    {images.map((item, i) => (
                         <div
                             key={i}
                             ref={el => itemsRef.current[i] = el}
@@ -180,14 +188,15 @@ const PixelCarouselSection = ({ setCurrentPage }) => {
                             }}
                         >
                             <img
-                                src={img}
+                                src={item.src}
                                 alt={`Kripio inspiration — leader ${i + 1}`}
                                 loading="lazy"
                                 decoding="async"
                                 style={{
                                     width: '100%',
                                     height: '100%',
-                                    objectFit: 'cover'
+                                    objectFit: 'cover',
+                                    objectPosition: item.objectPosition
                                 }}
                             />
                         </div>

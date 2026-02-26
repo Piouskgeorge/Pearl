@@ -1,7 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import TeamGridSection from '../components/TeamGridSection';
-import TeamMasonrySection from '../components/TeamMasonrySection';
+import MeetOurTeamSection from '../components/MeetOurTeamSection';
 
 const RevealLine = ({ children, delay = 0, style = {} }) => {
     const ref = useRef(null);
@@ -129,7 +128,7 @@ const AboutPage = ({ setCurrentPage }) => {
 
             <div style={{ maxWidth: '800px', margin: '0 auto', padding: '0 40px', textAlign: 'center' }}>
                 <motion.h2 variants={itemVariants} style={{ fontSize: '32px', fontWeight: 500, color: '#000000', marginBottom: '24px', letterSpacing: '-0.02em' }}>
-                    A tight-knit team of developers, designers, and AI engineers — working with one standard: ship work that actually moves the needle.
+                    A tight knit team of developers, designers, and AI engineers — working with one standard: ship work that actually moves the needle.
                 </motion.h2>
 
                 <motion.div variants={itemVariants} style={{ marginTop: '64px' }}>
@@ -146,8 +145,7 @@ const AboutPage = ({ setCurrentPage }) => {
 
             {/* Added BOTH Team Sections explicitly per user request */}
             <div style={{ marginTop: '0px', marginBottom: '0px' }}>
-                <TeamGridSection />
-                <TeamMasonrySection />
+                <MeetOurTeamSection />
             </div>
 
         </motion.div>
