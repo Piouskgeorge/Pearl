@@ -1,3 +1,111 @@
+/* ============================================================
+   CS — Clean Service Cards (current JSX uses these)
+   ============================================================ */
+
+.cs-section {
+    padding: 140px 40px;
+    background-color: #FFFFFF;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+}
+
+.cs-container {
+    width: 100%;
+    max-width: 1240px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 160px;
+}
+
+.cs-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+
+/* Title above video */
+.cs-title {
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 700;
+    color: #0a0a0a;
+    letter-spacing: -0.03em;
+    margin: 0 0 32px 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.1;
+}
+
+/* Video frame — same dark padded container */
+.cs-video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 28px;
+    padding: 14px;
+    box-sizing: border-box;
+    background: #060606;
+    box-shadow:
+        0 50px 100px rgba(0, 0, 0, 0.12),
+        0 20px 40px rgba(0, 0, 0, 0.08),
+        0 0 0 1px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: box-shadow 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cs-video-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    box-shadow: inset 0 1.5px 3px rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.cs-video-frame:hover {
+    box-shadow:
+        0 70px 140px rgba(0, 0, 0, 0.16),
+        0 30px 60px rgba(0, 0, 0, 0.1),
+        0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.cs-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 16px;
+    transition: transform 1.4s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
+    z-index: 1;
+}
+
+.cs-video-frame:hover .cs-video {
+    transform: scale(1.02);
+}
+
+/* Description below video */
+.cs-description {
+    font-size: 17px;
+    color: #6B7280;
+    margin: 40px 0 0;
+    line-height: 1.7;
+    font-weight: 400;
+    max-width: 640px;
+}
+
+@media (max-width: 768px) {
+    .cs-section { padding: 80px 20px; }
+    .cs-container { gap: 100px; }
+    .cs-video-frame { padding: 10px; border-radius: 20px; }
+    .cs-video { border-radius: 12px; }
+    .cs-description { font-size: 15px; }
+}
+
+
 .cinematic-showcase-section {
     padding: 140px 40px;
     background-color: #FFFFFF;
@@ -10,122 +118,265 @@
     box-sizing: border-box;
 }
 
+/* ── Floating background atmosphere orbs ───────────────────── */
+.cinematic-bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(100px);
+    opacity: 0.22;
+    animation: orbFloat 14s ease-in-out infinite alternate;
+}
+.cinematic-bg-orb--1 {
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, #6366f155, transparent 70%);
+    top: -10%;
+    right: -15%;
+    animation-duration: 16s;
+}
+.cinematic-bg-orb--2 {
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, #ec489955, transparent 70%);
+    top: 38%;
+    left: -12%;
+    animation-duration: 20s;
+    animation-delay: -5s;
+}
+.cinematic-bg-orb--3 {
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, #14b8a655, transparent 70%);
+    bottom: 5%;
+    right: 5%;
+    animation-duration: 18s;
+    animation-delay: -9s;
+}
+
+@keyframes orbFloat {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(40px, -30px) scale(1.07); }
+    100% { transform: translate(-20px, 20px) scale(0.96); }
+}
+
+/* ── Cards container ────────────────────────────────────────── */
 .cinematic-showcase-container {
     width: 100%;
     max-width: 1240px;
-    /* Large centered container */
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 180px;
-    /* Generous spacing between videos vertically */
-}
-
-@media (max-width: 768px) {
-    .cinematic-showcase-container {
-        gap: 120px;
-    }
-
-    .cinematic-showcase-section {
-        padding: 80px 20px;
-    }
 }
 
 .cinematic-card-wrapper {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     width: 100%;
 }
 
+/* ── Card header (number + title + accent line) ──────────────── */
+.cinematic-card-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 36px;
+    overflow: hidden;
+}
+
+/* Numbered badge  01 / 02 / 03 */
+.cinematic-index-badge {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    flex-shrink: 0;
+    line-height: 1;
+    padding-top: 4px;
+    opacity: 0.8;
+}
+
+/* Title — word‑masked slide‑up */
+.cinematic-service-title--above {
+    margin: 0;
+}
+
+.cinematic-split-title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    align-items: flex-end;
+}
+
+.cinematic-word-mask {
+    display: inline-block;
+    overflow: hidden;
+    line-height: 1.15;
+}
+
+.cinematic-word {
+    display: inline-block;
+    will-change: transform, opacity;
+}
+
+/* Expanding accent line */
+.cinematic-accent-line {
+    display: block;
+    flex: 1;
+    height: 2px;
+    border-radius: 2px;
+    transform-origin: left center;
+    min-width: 60px;
+    will-change: transform;
+}
+
+/* ── Title typography ───────────────────────────────────────── */
+.cinematic-service-title {
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 700;
+    color: #0a0a0a;
+    letter-spacing: -0.03em;
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.1;
+}
+
+/* ── Tilt wrapper ───────────────────────────────────────────── */
+.cinematic-video-tilt-wrapper {
+    position: relative;
+    width: 100%;
+    cursor: none;
+}
+
+/* ── Ambient glow blob (behind video) ───────────────────────── */
+.cinematic-glow-blob {
+    position: absolute;
+    inset: -15%;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(60px);
+    will-change: opacity, transform;
+}
+
+/* ── Video frame ────────────────────────────────────────────── */
 .cinematic-video-container {
     position: relative;
     width: 100%;
     aspect-ratio: 16/9;
-    /* Standard cinematic ratio */
     border-radius: 28px;
-    padding: 16px;
-    /* Premium padding around the frame */
+    padding: 14px;
     box-sizing: border-box;
-    background: #050505;
-    /* Clean dark background contrast */
+    background: #060606;
     box-shadow:
-        0 40px 80px rgba(0, 0, 0, 0.1),
-        0 15px 30px rgba(0, 0, 0, 0.06),
-        0 0 0 1px rgba(0, 0, 0, 0.04);
-    transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.7s cubic-bezier(0.25, 1, 0.5, 1);
-    will-change: transform, box-shadow;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+        0 50px 100px rgba(0, 0, 0, 0.12),
+        0 20px 40px rgba(0, 0, 0, 0.08),
+        0 0 0 1px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: clip-path, box-shadow;
+    overflow: hidden;
+    z-index: 1;
 }
 
-.cinematic-video-container::after {
-    /* Slight glass/gradient overlay border effect */
+/* Inner gloss ring */
+.cinematic-video-container::before {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: 28px;
-    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 1.5px 3px rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
     pointer-events: none;
-    z-index: 2;
+    z-index: 3;
 }
 
-.cinematic-video-container:hover {
-    transform: translateY(-12px) scale(1.02);
+.cinematic-video-tilt-wrapper:hover .cinematic-video-container {
     box-shadow:
-        0 50px 100px rgba(0, 0, 0, 0.15),
-        0 20px 40px rgba(0, 0, 0, 0.08),
-        0 0 0 1px rgba(0, 0, 0, 0.05);
+        0 70px 140px rgba(0, 0, 0, 0.18),
+        0 30px 60px rgba(0, 0, 0, 0.1),
+        0 0 0 1px rgba(0, 0, 0, 0.06);
 }
 
+/* ── The video itself ───────────────────────────────────────── */
 .cinematic-service-video {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
     border-radius: 16px;
-    /* Smooth corners inside the padding */
-    transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
     z-index: 1;
+    transition: transform 1.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.cinematic-video-container:hover .cinematic-service-video {
-    /* Hover slight zoom for the video content itself */
-    transform: scale(1.02);
+.cinematic-video-tilt-wrapper:hover .cinematic-service-video {
+    transform: scale(1.025);
 }
 
+/* ── Light sweep on hover ───────────────────────────────────── */
+.cinematic-light-sweep {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+        110deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.09) 50%,
+        transparent 70%
+    );
+    background-size: 250% 100%;
+    background-position: 150% 0;
+    transition: background-position 0s;
+}
+
+.cinematic-video-tilt-wrapper:hover .cinematic-light-sweep {
+    animation: lightSweep 0.85s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes lightSweep {
+    from { background-position: 150% 0; }
+    to   { background-position: -50% 0; }
+}
+
+/* ── Description ────────────────────────────────────────────── */
 .cinematic-service-info {
-    margin-top: 56px;
-    text-align: center;
+    margin-top: 40px;
+    text-align: left;
     width: 100%;
-    max-width: 700px;
-}
-
-.cinematic-service-title {
-    font-size: 36px;
-    font-weight: 700;
-    color: #111111;
-    letter-spacing: -0.02em;
-    margin: 0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    max-width: 640px;
 }
 
 .cinematic-service-description {
-    font-size: 18px;
+    font-size: 17px;
     color: #6B7280;
-    margin-top: 16px;
-    line-height: 1.6;
+    margin: 0;
+    line-height: 1.7;
     font-weight: 400;
+    will-change: opacity, filter, transform;
 }
 
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
 @media (max-width: 768px) {
+    .cinematic-showcase-section {
+        padding: 80px 20px;
+    }
+
+    .cinematic-showcase-container {
+        gap: 100px;
+    }
+
     .cinematic-video-container {
         padding: 10px;
         border-radius: 20px;
     }
 
-    .cinematic-video-container::after {
+    .cinematic-video-container::before {
         border-radius: 20px;
     }
 
@@ -133,16 +384,20 @@
         border-radius: 12px;
     }
 
-    .cinematic-service-title {
-        font-size: 28px;
+    .cinematic-card-header {
+        gap: 14px;
+        margin-bottom: 24px;
     }
 
     .cinematic-service-description {
-        font-size: 16px;
-        margin-top: 12px;
+        font-size: 15px;
     }
 
-    .cinematic-service-info {
-        margin-top: 40px;
+    .cinematic-accent-line {
+        min-width: 30px;
+    }
+
+    .cinematic-bg-orb {
+        opacity: 0.13;
     }
 }

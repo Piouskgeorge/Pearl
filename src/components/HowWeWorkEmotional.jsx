@@ -2,27 +2,25 @@ import React, { useRef, useEffect, useState } from 'react';
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
 import './HowWeWorkEmotional.css';
 
-// --- Reusable Micic Components ---
-
 const TooltipStory = ({ active, title, text, x, y }) => (
     <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={active ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={active ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
         style={{
             position: 'absolute',
             left: x, top: y,
-            background: 'rgba(253, 251, 247, 0.95)',
-            border: '0.5px solid var(--micic-line-accent)',
-            padding: '16px',
-            width: '240px',
+            background: '#FFFFFF',
+            border: '1px solid var(--hwe-line)',
+            borderRadius: '12px',
+            padding: '20px',
+            width: '260px',
             pointerEvents: 'none',
             zIndex: 100,
-            backdropFilter: 'blur(10px)',
-            boxShadow: '0 10px 30px rgba(0,0,0,0.05)'
+            boxShadow: '0 12px 32px rgba(0,0,0,0.08)'
         }}
     >
-        <div className="micic-mono" style={{ marginBottom: '8px' }}>{title}</div>
-        <div className="micic-text" style={{ fontSize: '12px' }}>{text}</div>
+        <div className="hwe-mono" style={{ marginBottom: '8px', color: 'var(--hwe-text)' }}>{title}</div>
+        <div className="hwe-text" style={{ fontSize: '14px' }}>{text}</div>
     </motion.div>
 );
 
@@ -41,12 +39,8 @@ const HumanDot = ({ size = 2, x, y, title, text }) => {
     );
 };
 
-
-// --- Layer Components ---
-
 const Layer01 = ({ scrollProgress }) => {
-    // Dash calculations
-    const dashes = Array.from({ length: 247 });
+    const dashes = Array.from({ length: 180 });
 
     return (
         <div className="layer-box">
@@ -58,14 +52,14 @@ const Layer01 = ({ scrollProgress }) => {
                             style={{ x: useTransform(scrollProgress, [0, 1], [0, 20]) }}
                         />
                     </div>
-                    <div className="micic-mono">3:47 AM — BEFORE WE BUILD ANYTHING</div>
+                    <div className="hwe-mono">3:47 AM</div>
                 </div>
 
-                <h2 className="micic-h2" style={{ marginBottom: '24px', fontSize: '32px' }}>
-                    The Night We Understood Your Business
+                <h2 className="hwe-h2" style={{ marginBottom: '24px', fontSize: '32px' }}>
+                    Before We Build
                 </h2>
 
-                <p className="micic-text" style={{ marginBottom: '40px' }}>
+                <p className="hwe-text" style={{ marginBottom: '40px' }}>
                     We read every word your market has ever said. Every review. Every complaint. Every untapped gap. We don't guess. We go deep — until the strategy writes itself.
                 </p>
 
@@ -73,25 +67,24 @@ const Layer01 = ({ scrollProgress }) => {
                     {dashes.map((_, i) => (
                         <motion.div
                             key={i}
-                            className="data-dash"
+                            className={`data-dash ${Math.random() > 0.8 ? 'active' : ''}`}
                             initial={{ scaleY: 0 }}
                             whileInView={{ scaleY: 1 }}
                             viewport={{ once: true, margin: "-100px" }}
-                            transition={{ duration: 0.5, delay: Math.random() * 2 }}
+                            transition={{ duration: 0.5, delay: Math.random() * 1 }}
                         />
                     ))}
                 </div>
-                <div className="micic-mono" style={{ marginTop: '16px', opacity: 0.5 }}>247 data points. Zero assumptions.</div>
+                <div className="hwe-mono" style={{ marginTop: '16px', opacity: 0.5 }}>247 data points. Zero assumptions.</div>
             </div>
 
             <div style={{ position: 'relative', height: '100%', minHeight: '300px' }}>
-                {/* Simulated sentiment wave */}
                 <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
                     <motion.path
                         d="M 0 50 Q 25 20, 50 50 T 100 50"
                         fill="none"
-                        stroke="var(--micic-line-base)"
-                        strokeWidth="0.5"
+                        stroke="var(--hwe-line)"
+                        strokeWidth="1"
                         initial={{ pathLength: 0 }}
                         whileInView={{ pathLength: 1 }}
                         transition={{ duration: 2, ease: "easeInOut" }}
@@ -109,28 +102,27 @@ const Layer02 = ({ scrollProgress }) => {
     const rotateZ = useTransform(scrollProgress, [0, 1], [-45, -30]);
 
     return (
-        <div className="layer-box" style={{ direction: 'rtl' }}>
-            <div style={{ direction: 'ltr' }}>
+        <div className="layer-box">
+            <div>
                 <div className="layer-header">
-                    <div className="micic-mono">5:23 AM — BEFORE THE FIRST LINE OF CODE</div>
+                    <div className="hwe-mono">5:23 AM</div>
                 </div>
-                <h2 className="micic-h2" style={{ marginBottom: '24px', fontSize: '32px' }}>
-                    The Architecture of Certainty
+                <h2 className="hwe-h2" style={{ marginBottom: '24px', fontSize: '32px' }}>
+                    Architecture First
                 </h2>
-                <p className="micic-text">
+                <p className="hwe-text">
                     Successful products start with a decision map, not a mood board. We architect your system's structure, user flows, and scalability plan before a single keyboard is touched.
                 </p>
                 <div style={{ marginTop: '40px' }}>
-                    <div className="micic-mono" style={{ marginBottom: '8px' }}>[ ∘ ] Product Strategy • 6 Defined Pillars</div>
-                    <div className="micic-mono" style={{ marginBottom: '8px' }}>[ ∘ ] User Journeys • 9 Critical Flows</div>
-                    <div className="micic-mono">[ ∘ ] Risk Architecture • 23 Safeguards</div>
+                    <div className="hwe-mono" style={{ marginBottom: '12px' }}>[ + ] Product Strategy • 6 Pillars</div>
+                    <div className="hwe-mono" style={{ marginBottom: '12px' }}>[ + ] User Journeys • 9 Flows</div>
+                    <div className="hwe-mono">[ + ] Risk Architecture • 23 Safeguards</div>
                 </div>
             </div>
 
-            <div className="architectural-layers" style={{ direction: 'ltr' }}>
+            <div className="architectural-layers">
                 <motion.div style={{ rotateX, rotateZ, y: -40, zIndex: 4 }} className="arch-layer">
-                    {/* Strategy grid diagram */}
-                    <svg width="100%" height="100%"><line x1="0" y1="0" x2="100%" y2="100%" stroke="var(--micic-line-accent)" strokeWidth="0.5" /></svg>
+                    <svg width="100%" height="100%"><line x1="0" y1="0" x2="100%" y2="100%" stroke="var(--hwe-line)" strokeWidth="1" /></svg>
                 </motion.div>
                 <motion.div style={{ rotateX, rotateZ, y: -20, zIndex: 3 }} className="arch-layer" />
                 <motion.div style={{ rotateX, rotateZ, y: 0, zIndex: 2 }} className="arch-layer" />
@@ -145,26 +137,26 @@ const Layer03 = () => {
         <div className="layer-box">
             <div>
                 <div className="layer-header">
-                    <div className="micic-mono">10:22 AM — THE DESIGN PHASE</div>
+                    <div className="hwe-mono">10:22 AM</div>
                 </div>
-                <h2 className="micic-h2" style={{ marginBottom: '24px', fontSize: '32px' }}>
+                <h2 className="hwe-h2" style={{ marginBottom: '24px', fontSize: '32px' }}>
                     Interface That Converts
                 </h2>
-                <p className="micic-text">
-                    Design isn't decoration. It's the difference between a user who stays and one who leaves. We craft interfaces that guide attention, build trust, and drive action — before a single word is read.
+                <p className="hwe-text">
+                    Design isn't decoration. It's the difference between a user who stays and one who leaves. We craft interfaces that guide attention, build trust, and drive action.
                 </p>
             </div>
 
             <div className="chromatic-grid">
-                {['P', 'S', 'T', 'U', 'D'].map((letter, i) => (
+                {['U', 'X', 'U', 'I', '—'].map((letter, i) => (
                     <div className="chromatic-cell" key={i}>
                         <motion.div
                             className="chromatic-fill"
                             initial={{ scaleY: 0 }}
-                            whileInView={{ scaleY: [0, Math.random() * 0.5 + 0.3, Math.random() * 0.8 + 0.2] }}
+                            whileInView={{ scaleY: [0, Math.random() * 0.4 + 0.2, Math.random() * 0.6 + 0.4] }}
                             transition={{ duration: 4, repeat: Infinity, repeatType: "mirror", delay: i * 0.2 }}
                         />
-                        <span className="micic-mono" style={{ position: 'relative', zIndex: 2 }}>{letter}</span>
+                        <span className="hwe-mono" style={{ position: 'relative', zIndex: 2, color: 'var(--hwe-text)' }}>{letter}</span>
                     </div>
                 ))}
             </div>
@@ -174,36 +166,32 @@ const Layer03 = () => {
 
 const Layer04 = () => {
     return (
-        <div className="layer-box" style={{ direction: 'rtl' }}>
-            <div style={{ direction: 'ltr' }}>
+        <div className="layer-box">
+            <div>
                 <div className="layer-header">
-                    <div className="micic-mono">6:47 PM — THE BUILD</div>
+                    <div className="hwe-mono">6:47 PM</div>
                 </div>
-                <h2 className="micic-h2" style={{ marginBottom: '24px', fontSize: '32px' }}>
+                <h2 className="hwe-h2" style={{ marginBottom: '24px', fontSize: '32px' }}>
                     Code Without Shortcuts
                 </h2>
-                <p className="micic-text">
-                    Senior engineers. Clean architecture. Every function written to perform for years, not months. You'll never see the internals — but you'll feel the difference the moment it loads.
+                <p className="hwe-text">
+                    Senior engineers. Clean architecture. Every function written to perform for years, not months. You'll never see the internals — but you'll feel the difference.
                 </p>
-                <div className="micic-mono" style={{ marginTop: '24px', opacity: 0.5 }}>12,847 lines of engineered precision</div>
+                <div className="hwe-mono" style={{ marginTop: '24px', opacity: 0.5 }}>12,847 lines of engineered precision</div>
             </div>
 
-            <div className="code-poetry" style={{ direction: 'ltr' }}>
-                <div><span className="code-function">const</span> kripio = {'{'}</div>
-                <div style={{ paddingLeft: '20px' }} className="code-comment">// Blueprint for client success</div>
-                <div style={{ paddingLeft: '20px' }}><span className="code-function">mission:</span> <span className="code-comment">"Build products that outlast trends"</span>,</div>
+            <div className="code-poetry">
+                <div><span className="code-function">const</span> build = {'{'}</div>
+                <div style={{ paddingLeft: '20px' }} className="code-comment">// Blueprint for success</div>
+                <div style={{ paddingLeft: '20px' }}>mission: <span className="code-comment">"Products that outlast trends"</span>,</div>
                 <br />
-                <div style={{ paddingLeft: '20px' }}><span className="code-function">plan:</span> <span className="code-function">async</span> (client) =&gt; {'{'}</div>
+                <div style={{ paddingLeft: '20px' }}>plan: <span className="code-function">async</span> (client) =&gt; {'{'}</div>
                 <div style={{ paddingLeft: '40px' }}><span className="code-function">await</span> understand(client.vision);</div>
                 <div style={{ paddingLeft: '40px' }}><span className="code-function">await</span> architect(solution);</div>
-                <div style={{ paddingLeft: '40px' }}><span className="code-function">await</span> build(withPrecision);</div>
-                <div style={{ paddingLeft: '40px' }}><span className="code-function">await</span> test(everyEdgeCase);</div>
-                <div style={{ paddingLeft: '40px' }}><span className="code-function">await</span> launch(onTime);</div>
-                <div style={{ paddingLeft: '40px' }}><span className="code-function">return</span> success; <span className="code-comment">// guaranteed</span></div>
+                <div style={{ paddingLeft: '40px' }}><span className="code-function">await</span> build(precision);</div>
+                <div style={{ paddingLeft: '40px' }}><span className="code-function">return</span> success;</div>
                 <div style={{ paddingLeft: '20px' }}>{'}'}</div>
                 <div>{'}'};</div>
-                <br />
-                <div className="code-comment">// Result: your product. your growth. our obsession.</div>
             </div>
         </div>
     );
@@ -214,13 +202,13 @@ const Layer05 = () => {
         <div className="layer-box">
             <div>
                 <div className="layer-header">
-                    <div className="micic-mono">2:13 AM — THE STRESS TEST</div>
+                    <div className="hwe-mono">2:13 AM</div>
                 </div>
-                <h2 className="micic-h2" style={{ marginBottom: '24px', fontSize: '32px' }}>
-                    Every Edge. Every Break. Every Fix.
+                <h2 className="hwe-h2" style={{ marginBottom: '24px', fontSize: '32px' }}>
+                    The Stress Test
                 </h2>
-                <p className="micic-text">
-                    We attack our own work before your users do. Every edge case exposed. Every vulnerability sealed. Every failure simulated at 2 AM — so nothing fails at launch.
+                <p className="hwe-text">
+                    We attack our own work before your users do. Every edge case exposed. Every vulnerability sealed. Every failure simulated — so nothing fails at launch.
                 </p>
             </div>
 
@@ -237,7 +225,7 @@ const Layer05 = () => {
                     <motion.polygon
                         points="50,20 80,35 80,75 50,100 20,75 20,35"
                         className="shield-polygon"
-                        style={{ stroke: 'var(--micic-line-accent)' }}
+                        style={{ stroke: 'var(--hwe-text)', strokeWidth: '1px' }}
                         initial={{ pathLength: 0 }}
                         whileInView={{ pathLength: 1 }}
                         transition={{ duration: 2, delay: 0.5 }}
@@ -245,14 +233,13 @@ const Layer05 = () => {
                     <motion.polygon
                         points="50,30 70,40 70,70 50,90 30,70 30,40"
                         className="shield-polygon"
-                        style={{ fill: 'var(--micic-fill-subtle)', stroke: 'none' }}
+                        style={{ fill: 'var(--hwe-surface)', stroke: 'none' }}
                     />
-                    {/* Orbiting particles representing tests */}
-                    <motion.circle cx="50" cy="50" r="2" fill="var(--micic-dot-emotion)"
+                    <motion.circle cx="50" cy="50" r="2.5" fill="var(--hwe-text)"
                         animate={{ rotate: 360, originX: '50px', originY: '60px' }}
                         transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
                     />
-                    <motion.circle cx="30" cy="50" r="1.5" fill="var(--micic-line-base)"
+                    <motion.circle cx="30" cy="50" r="2" fill="var(--hwe-text-muted)"
                         animate={{ rotate: -360, originX: '50px', originY: '60px' }}
                         transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
                     />
@@ -264,20 +251,20 @@ const Layer05 = () => {
 
 const Layer06 = () => {
     return (
-        <div className="layer-box" style={{ direction: 'rtl', border: '0.5px solid var(--micic-line-accent)' }}>
-            <div style={{ direction: 'ltr' }}>
-                <div className="layer-header" style={{ borderBottomColor: 'var(--micic-line-accent)' }}>
-                    <div className="micic-mono" style={{ color: 'var(--micic-line-accent)' }}>5:48 AM — GO LIVE</div>
+        <div className="layer-box">
+            <div>
+                <div className="layer-header">
+                    <div className="hwe-mono" style={{ color: 'var(--hwe-text)' }}>5:48 AM</div>
                 </div>
-                <h2 className="micic-h2" style={{ marginBottom: '24px', fontSize: '32px' }}>
-                    Launched. Monitored. Backed.
+                <h2 className="hwe-h2" style={{ marginBottom: '24px', fontSize: '32px' }}>
+                    Go Live.
                 </h2>
-                <p className="micic-text">
+                <p className="hwe-text">
                     Your product goes live. Our commitment doesn't. We monitor, stabilize, and optimize through the critical weeks post-launch — because the most important phase begins the day you ship.
                 </p>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'center', direction: 'ltr' }}>
+            <div style={{ display: 'flex', justifyContent: 'center' }}>
                 <motion.div
                     className="pearl-sphere"
                     initial={{ scale: 0.8, opacity: 0 }}
@@ -288,7 +275,7 @@ const Layer06 = () => {
                         className="pearl-brand"
                         initial={{ opacity: 0, filter: 'blur(10px)' }}
                         whileInView={{ opacity: 1, filter: 'blur(0px)' }}
-                        transition={{ duration: 2, delay: 1 }}
+                        transition={{ duration: 2, delay: 0.5 }}
                     >
                         KRIPO
                     </motion.div>
@@ -310,7 +297,6 @@ const HowWeWorkEmotional = ({ setCurrentPage }) => {
 
     const smoothScroll = useSpring(scrollYProgress, { stiffness: 50, damping: 20 });
 
-    // Mouse Tracking for dynamic light
     const mouseX = useMotionValue(0);
     const mouseY = useMotionValue(0);
     const mouseOpacity = useSpring(0, { stiffness: 50 });
@@ -331,21 +317,17 @@ const HowWeWorkEmotional = ({ setCurrentPage }) => {
         };
     }, []);
 
-    // Thread calculation
     const threadPathLength = useTransform(smoothScroll, [0, 1], [0, 1]);
 
-    // Active layer calculation for depth gauge
     const [activeLayer, setActiveLayer] = useState(0);
     useEffect(() => {
         return smoothScroll.onChange((v) => {
-            setActiveLayer(Math.min(5, Math.floor(v * 6)));
+            setActiveLayer(Math.min(5, Math.floor(v * 6.5)));
         });
     }, [smoothScroll]);
 
     return (
-        <div className="micic-section" ref={containerRef}>
-
-            {/* The Mouse Light */}
+        <div className="hwe-section" ref={containerRef}>
             <motion.div
                 className="mouse-light"
                 style={{
@@ -355,77 +337,57 @@ const HowWeWorkEmotional = ({ setCurrentPage }) => {
                 }}
             />
 
-            {/* The Golden Thread System */}
             <svg className="golden-thread-svg" preserveAspectRatio="none">
                 <motion.path
                     d="M 200 100 Q 500 500, 200 1000 T 800 2000 T 200 3000 T 500 4000 T 200 5000"
                     fill="none"
-                    stroke="var(--micic-line-accent)"
-                    strokeWidth="0.5"
-                    strokeDasharray="4 4"
+                    stroke="var(--hwe-line)"
+                    strokeWidth="1"
+                    strokeDasharray="6 6"
                     style={{ pathLength: threadPathLength }}
                 />
             </svg>
 
-            {/* Depth Gauge */}
-            <div className="layer-depth-gauge">
-                {[0, 1, 2, 3, 4, 5].map(i => (
-                    <div key={i} style={{ position: 'relative', height: '20%' }}>
-                        <div className={`layer-marker ${activeLayer >= i ? 'active' : ''}`}>
-                            <div className="layer-label">LAYER 0{i + 1}</div>
-                        </div>
-                    </div>
-                ))}
-            </div>
-
-            {/* Portal */}
-            <section className="entry-portal">
-                <motion.h1
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-                >
-                    We don't log hours.<br />We deliver results.
-                </motion.h1>
-                <motion.div
-                    className="micic-mono"
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    transition={{ delay: 1 }}
-                >
-                    4,200+ HOURS OF PRECISION. VISUALIZED.
-                </motion.div>
-
-                {/* Minimalist graph silhouette */}
-                <div className="silhouette-container">
-                    <svg width="100%" height="100%" viewBox="0 0 100 100">
-                        <motion.path
-                            d="M 10 90 L 30 70 L 50 80 L 70 40 L 90 20"
-                            fill="none"
-                            stroke="var(--micic-line-accent)"
-                            strokeWidth="0.5"
-                            initial={{ pathLength: 0 }}
-                            whileInView={{ pathLength: 1 }}
-                            transition={{ duration: 2, delay: 1.5 }}
+            {[
+                { label: 'STAGE 01', layer: <Layer01 scrollProgress={smoothScroll} /> },
+                { label: 'STAGE 02', layer: <Layer02 scrollProgress={smoothScroll} /> },
+                { label: 'STAGE 03', layer: <Layer03 /> },
+                { label: 'STAGE 04', layer: <Layer04 /> },
+                { label: 'STAGE 05', layer: <Layer05 /> },
+                { label: 'STAGE 06', layer: <Layer06 /> },
+            ].map(({ label, layer }, i) => (
+                <section className="micic-layer" key={label}>
+                    <motion.div
+                        className="stage-label"
+                        initial={{ opacity: 0, x: -40 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, margin: '-80px' }}
+                        transition={{ duration: 0.5, delay: 0.05, ease: [0.25, 0.46, 0.45, 0.94] }}
+                    >
+                        <motion.span
+                            className="stage-dot"
+                            initial={{ scale: 0 }}
+                            whileInView={{ scale: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.3, delay: 0.2 + i * 0.02 }}
                         />
-                        <circle cx="90" cy="20" r="2" fill="var(--micic-dot-breakthrough)" />
-                    </svg>
-                </div>
-            </section>
+                        {label}
+                        <span className="stage-line" />
+                    </motion.div>
+                    <motion.div
+                        style={{ width: '100%', maxWidth: '1040px' }}
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: '-60px' }}
+                        transition={{ duration: 0.6, delay: 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
+                    >
+                        {layer}
+                    </motion.div>
+                </section>
+            ))}
 
-            {/* Layers */}
-            <section className="micic-layer"><Layer01 scrollProgress={smoothScroll} /></section>
-            <section className="micic-layer"><Layer02 scrollProgress={smoothScroll} /></section>
-            <section className="micic-layer"><Layer03 /></section>
-            <section className="micic-layer"><Layer04 /></section>
-            <section className="micic-layer"><Layer05 /></section>
-            <section className="micic-layer"><Layer06 /></section>
-
-            {/* Cumulative CTA */}
             <section className="cumulative-section">
-                <div className="micic-mono" style={{ marginBottom: '24px' }}>THE FULL PICTURE</div>
-                <div className="micic-h3" style={{ fontSize: '32px' }}>Six phases. One obsessive standard.</div>
+                <div className="hwe-mono" style={{ marginBottom: '24px' }}>THE OUTCOME</div>
 
                 <motion.div
                     className="cumulative-value"
@@ -437,12 +399,19 @@ const HowWeWorkEmotional = ({ setCurrentPage }) => {
                     Delivered.
                 </motion.div>
 
-                <div className="micic-text" style={{ maxWidth: '600px', fontStyle: 'italic' }}>
+                <div className="hwe-text" style={{ maxWidth: '600px', fontSize: '18px' }}>
                     Not every agency shows you the work behind the work. We do. This is what it costs to build something worth building — and why our clients come back.
                 </div>
 
-                <div className="cumulative-btn" onClick={() => setCurrentPage?.('contact')}>
-                    Start Your Project
+                <div style={{ marginTop: '30px' }}>
+                    <motion.button
+                        className="hwe-btn"
+                        onClick={() => setCurrentPage?.('contact')}
+                        whileHover={{ scale: 1.04, y: -2 }}
+                        whileTap={{ scale: 0.96 }}
+                    >
+                        Start Your Project →
+                    </motion.button>
                 </div>
             </section>
 

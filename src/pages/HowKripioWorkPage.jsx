@@ -18,11 +18,10 @@ const HowKripioWorkPage = ({ setCurrentPage }) => {
                 variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.14 } } }}
                 style={{
                     width: '100%',
-                    minHeight: '60vh',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'flex-end',
-                    padding: '160px 80px 80px 80px',
+                    padding: '140px 80px 60px 80px',
                     boxSizing: 'border-box',
                     backgroundColor: '#FFFFFF',
                 }}

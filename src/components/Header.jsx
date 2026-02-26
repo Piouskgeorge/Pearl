@@ -61,6 +61,7 @@ const Header = ({ setCurrentPage, currentPage }) => {
   };
 
   const navLinks = [
+    { name: 'Home', id: 'home' },
     { name: t('nav_services'), id: 'services' },
     { name: t('nav_about'), id: 'about' },
     { name: t('nav_process'), id: 'how-kripio-works' },
@@ -162,7 +163,7 @@ const Header = ({ setCurrentPage, currentPage }) => {
             </button>
           ))}
 
-          {/* Pages Dropdown */}
+          {/* Pages Dropdown — commented out
           <div ref={pagesRef} style={{ position: 'relative' }}>
             <button
               onClick={() => setPagesOpen(!pagesOpen)}
@@ -216,7 +217,6 @@ const Header = ({ setCurrentPage, currentPage }) => {
                     zIndex: 1100,
                   }}
                 >
-                  {/* Header label */}
                   <div style={{
                     gridColumn: '1 / -1',
                     fontSize: '11px',
@@ -244,7 +244,6 @@ const Header = ({ setCurrentPage, currentPage }) => {
                       onMouseEnter={e => e.currentTarget.style.backgroundColor = '#F0F0F0'}
                       onMouseLeave={e => e.currentTarget.style.backgroundColor = currentPage === pg.page ? '#F5F5F5' : '#FAFAFA'}
                     >
-                      {/* Page title */}
                       <button
                         onClick={() => navigate(pg.page)}
                         style={{
@@ -264,7 +263,6 @@ const Header = ({ setCurrentPage, currentPage }) => {
                       >
                         {pg.label}
                       </button>
-                      {/* Sections list */}
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                         {pg.sections.map((sec) => (
                           <button
@@ -293,6 +291,7 @@ const Header = ({ setCurrentPage, currentPage }) => {
               )}
             </AnimatePresence>
           </div>
+          */}
         </nav>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>

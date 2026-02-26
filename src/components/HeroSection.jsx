@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import worldImg from '../images2/world.jpg';
 
 const containerVariants = {
   hidden: {},
@@ -75,7 +76,7 @@ const HeroSection = ({ setCurrentPage }) => {
         <motion.div
           variants={itemVariants}
           style={{
-            fontSize: '13px',
+            fontSize: '15px',
             fontWeight: 600,
             letterSpacing: '0.05em',
             textTransform: 'uppercase',
@@ -90,7 +91,7 @@ const HeroSection = ({ setCurrentPage }) => {
         {/* Main Headline */}
         <h1
           style={{
-            fontSize: 'clamp(40px, 6vw, 80px)',
+            fontSize: 'clamp(52px, 7.5vw, 100px)',
             fontWeight: 500,
             lineHeight: 1.1,
             letterSpacing: '-0.03em',
@@ -113,7 +114,7 @@ const HeroSection = ({ setCurrentPage }) => {
               </motion.span>
             ))}
           </div>
-          <div style={{ display: 'block', color: '#9CA3AF' }}>
+          <div style={{ display: 'block', color: '#000000' }}>
             {headlineLine2.map((word, i) => (
               <motion.span
                 key={i}
@@ -132,9 +133,9 @@ const HeroSection = ({ setCurrentPage }) => {
         <motion.p
           variants={itemVariants}
           style={{
-            fontSize: '18px',
+            fontSize: '21px',
             color: '#6B7280',
-            maxWidth: '480px',
+            maxWidth: '520px',
             lineHeight: 1.6,
             marginBottom: '48px',
             fontFamily: '"Inter", sans-serif',
@@ -154,11 +155,11 @@ const HeroSection = ({ setCurrentPage }) => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
-              padding: '16px 32px',
+              padding: '18px 36px',
               backgroundColor: '#000000',
               color: '#FFFFFF',
               borderRadius: '99px',
-              fontSize: '16px',
+              fontSize: '18px',
               fontWeight: 500,
               cursor: 'pointer'
             }}
@@ -175,11 +176,11 @@ const HeroSection = ({ setCurrentPage }) => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
-              padding: '16px 32px',
+              padding: '18px 36px',
               backgroundColor: 'transparent',
               color: '#000000',
               borderRadius: '99px',
-              fontSize: '16px',
+              fontSize: '18px',
               fontWeight: 500,
               cursor: 'pointer'
             }}
@@ -189,6 +190,33 @@ const HeroSection = ({ setCurrentPage }) => {
         </motion.div>
 
       </div>
+
+      {/* World globe — absolutely positioned, bleeds right */}
+      <motion.img
+        src={worldImg}
+        alt="Global reach"
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 0.4, scale: 1, y: [0, -12, 0] }}
+        transition={{
+          opacity: { duration: 1.2, delay: 0.2 },
+          scale: { duration: 1.2, delay: 0.2 },
+          y: { duration: 8, repeat: Infinity, ease: 'easeInOut', delay: 1.2 }
+        }}
+        style={{
+          position: 'absolute',
+          top: '-100px',
+          left: '-10%',
+          transform: 'translateX(-50%)',
+          width: 'clamp(1200px, 140vw, 2200px)',
+          height: 'auto',
+          mixBlendMode: 'multiply',
+          WebkitMaskImage: 'radial-gradient(ellipse 65% 70% at 50% 50%, black 30%, transparent 72%)',
+          maskImage: 'radial-gradient(ellipse 65% 70% at 50% 50%, black 30%, transparent 72%)',
+          userSelect: 'none',
+          pointerEvents: 'none',
+          zIndex: 0,
+        }}
+      />
 
       {/* Bottom badge */}
       <motion.div

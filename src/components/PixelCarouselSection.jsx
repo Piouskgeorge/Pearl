@@ -1,21 +1,21 @@
 import React, { useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import img1 from '../images2/1.avif';
-import img2 from '../images2/2.jpg';
-import img3 from '../images2/3.png';
-import img4 from '../images2/4.webp';
-import img5 from '../images2/5.jpg';
-import img6 from '../images2/6.jpg';
-import img7 from '../images2/7.jpg';
+import img1 from '../images2/cr.jpeg';
+import img2 from '../images2/cr2.jpeg';
+import img3 from '../images2/cr3.jpeg';
+import img4 from '../images2/cr4.jpeg';
+import img5 from '../images2/cr5.jpeg';
+import img6 from '../images2/cr6.jpeg';
+import img7 from '../images2/cr7.jpeg';
 
 const images = [
-    { src: img1, objectPosition: 'center 5%' }, // Rubin
-    { src: img2, objectPosition: 'center 5%' }, // Pious George
-    { src: img3, objectPosition: 'center 25%' }, // Krishna / Swiggy
-    { src: img4, objectPosition: 'center 15%' }, // Group Kavin
-    { src: img5, objectPosition: 'center 15%' },
-    { src: img6, objectPosition: 'center 15%' },
-    { src: img7, objectPosition: 'center 15%' }
+    { src: img1, objectPosition: 'center center' },
+    { src: img2, objectPosition: 'center center' },
+    { src: img3, objectPosition: 'center center' },
+    { src: img4, objectPosition: 'center center' },
+    { src: img5, objectPosition: 'center center' },
+    { src: img6, objectPosition: 'center center' },
+    { src: img7, objectPosition: 'center center' }
 ];
 
 const PixelCarouselSection = ({ setCurrentPage }) => {
