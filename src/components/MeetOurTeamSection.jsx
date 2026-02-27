@@ -26,7 +26,7 @@ const teamMembers = [
         name: "RubinKumar K",
         role: "Full Stack Developer",
         image: rubin,
-        objectPosition: "center 5%", // Shifts up slightly
+        objectPosition: "center 5%",
         linkedin: "https://www.linkedin.com/in/rubin-kumar-k-78628020a"
     },
     {
@@ -37,7 +37,7 @@ const teamMembers = [
         linkedin: "https://www.linkedin.com/in/kavin-kannan-88110a2ba"
     },
     {
-        name: "Bhoopesh A G ",
+        name: "Bhoopesh A G",
         role: "UI/UX Designer",
         image: bhoopesh,
         objectPosition: "center 15%",

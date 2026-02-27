@@ -1,24 +1,21 @@
 import React, { useRef, useEffect } from 'react';
 import { useInView } from 'framer-motion';
-import webDevVideo from '../videos/Web development.mp4';
-import appDevVideo from '../videos/App Development.mp4';
-import aiAgentVideo from '../videos/AI Agent.mp4';
 import './CinematicShowcase.css';
 
 const services = [
     {
         title: 'Web Development',
-        videoUrl: webDevVideo,
+        videoUrl: '/videos/web-development.mp4',
         description: 'Scalable, high-performance web experiences built for the modern digital landscape.',
     },
     {
         title: 'App Development',
-        videoUrl: appDevVideo,
+        videoUrl: '/videos/app-development.mp4',
         description: 'Intuitive native and cross-platform mobile applications crafted with precision.',
     },
     {
         title: 'AI Agents',
-        videoUrl: aiAgentVideo,
+        videoUrl: '/videos/ai-agent.mp4',
         description: 'Intelligent automation systems driving the next generation of business efficiency.',
     },
 ];

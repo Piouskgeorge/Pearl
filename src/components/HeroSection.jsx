@@ -235,7 +235,7 @@ const HeroSection = ({ setCurrentPage }) => {
           color: '#000000',
         }}
       >
-        Kripio Studio™ — Made to Matter
+        Kripio Studio — Made By Matter Dev By PG
       </motion.div>
 
     </motion.section>

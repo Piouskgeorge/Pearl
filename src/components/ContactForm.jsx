@@ -64,17 +64,45 @@ const ContactForm = () => {
     });
 
     const [isSubmitted, setIsSubmitted] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState(null);
+
+    const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
     const handleInputChange = (field, value) => {
         setFormData(prev => ({ ...prev, [field]: value }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        // Here you would typically send data to a backend
-        console.log("Form Submitted:", formData);
-        setIsSubmitted(true);
-        setTimeout(() => setIsSubmitted(false), 5000); // Reset after 5s
+        setIsLoading(true);
+        setError(null);
+        try {
+            const res = await fetch(`${API_URL}/api/contact`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Submission failed');
+            setIsSubmitted(true);
+            setFormData({
+                fullName: '',
+                email: '',
+                countryCode: 'IN +91',
+                phone: '',
+                company: '',
+                buildType: 'Web Development',
+                budget: '< ₹50,000',
+                timeline: 'ASAP',
+                details: ''
+            });
+            setTimeout(() => setIsSubmitted(false), 5000);
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     const buildOptions = [
@@ -224,8 +252,14 @@ const ContactForm = () => {
                 </div>
             </div>
 
-            <button type="submit" className="form-submit-btn">
-                {isSubmitted ? "Request Submitted Successfully!" : "Submit Request"}
+            {error && (
+                <div className="form-error-message">
+                    Something went wrong: {error}. Please try again.
+                </div>
+            )}
+
+            <button type="submit" className="form-submit-btn" disabled={isLoading}>
+                {isLoading ? "Submitting..." : isSubmitted ? "Request Submitted Successfully!" : "Submit Request"}
             </button>
 
             <div className="form-privacy-disclaimer">
