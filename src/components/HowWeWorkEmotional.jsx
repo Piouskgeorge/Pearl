@@ -148,7 +148,7 @@ const Layer03 = () => {
             </div>
 
             <div className="chromatic-grid">
-                {['U', 'X', 'U', 'I', '—'].map((letter, i) => (
+                {['U', 'I', '-', 'U', 'X'].map((letter, i) => (
                     <div className="chromatic-cell" key={i}>
                         <motion.div
                             className="chromatic-fill"

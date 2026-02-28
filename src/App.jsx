@@ -9,6 +9,7 @@ import ServicesPage from './pages/ServicesPage';
 import HowKripioWorkPage from './pages/HowKripioWorkPage';
 import SplashScreen from './components/SplashScreen';
 import LanguageSelectorModal from './components/LanguageSelectorModal';
+import Chatbot from './components/Chatbot';
 import './App.css';
 
 function App() {
@@ -73,6 +74,8 @@ function App() {
             </main>
             <FooterSection setCurrentPage={setCurrentPage} />
           </motion.div>
+
+          <Chatbot />
         </>
       )}
     </div>
