@@ -11,22 +11,23 @@ const contactRoutes = require('./routes/contact');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// ── Contact form rate limiter (exported for route use) ───────────
+const contactLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000, // 1 hour
+    max: 10,
+    message: { error: 'Too many contact submissions. Please try again in an hour.' }
+});
+app.set('contactLimiter', contactLimiter);
+
 // ── Security headers ────────────────────────────────────────────
 app.use(helmet());
 
-// ── CORS — restrict to allowed origin only ──────────────────────
-const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'http://localhost:5173,http://localhost:5174')
-    .split(',')
-    .map(o => o.trim());
-
+// ── CORS — allow all origins ─────────────────────────────────────
 app.use(cors({
-    origin: (origin, callback) => {
-        // Allow requests with no origin (curl, Postman, server-to-server)
-        if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-        return callback(null, false);
-    },
+    origin: '*', // Allow all origins
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
-    allowedHeaders: ['Content-Type', 'Authorization']
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: false // Must be false when origin is '*'
 }));
 
 // ── Rate limiting ────────────────────────────────────────────────
@@ -38,12 +39,6 @@ const globalLimiter = rateLimit({
     message: { error: 'Too many requests, please try again later.' }
 });
 
-const contactLimiter = rateLimit({
-    windowMs: 60 * 60 * 1000, // 1 hour
-    max: 10,
-    message: { error: 'Too many contact submissions. Please try again in an hour.' }
-});
-
 app.use(globalLimiter);
 
 // ── Body parsing ─────────────────────────────────────────────────
@@ -53,7 +48,7 @@ app.use(express.json({ limit: '10kb' })); // Prevent large payload attacks
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // ── Routes ───────────────────────────────────────────────────────
-app.use('/api/contact', contactLimiter, contactRoutes);
+app.use('/api/contact', contactRoutes);
 
 // ── Health check ─────────────────────────────────────────────────
 app.get('/', (req, res) => {

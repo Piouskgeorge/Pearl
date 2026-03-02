@@ -2,6 +2,14 @@ const express = require('express');
 const router = express.Router();
 const { body, param, validationResult } = require('express-validator');
 const ContactSubmission = require('../models/ContactSubmission');
+const rateLimit = require('express-rate-limit');
+
+// ── Contact form rate limiter (only for POST) ────────────────────
+const contactLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000, // 1 hour
+    max: 10,
+    message: { error: 'Too many contact submissions. Please try again in an hour.' }
+});
 
 // ── Validation helper ────────────────────────────────────────────
 const validate = (req, res, next) => {
@@ -13,6 +21,7 @@ const validate = (req, res, next) => {
 // ── POST /api/contact ─────────────────────────────────────────────
 router.post(
     '/',
+    contactLimiter,
     [
         body('fullName').trim().notEmpty().withMessage('Full name is required').isLength({ max: 100 }),
         body('email').trim().isEmail().withMessage('Valid email is required').normalizeEmail(),
