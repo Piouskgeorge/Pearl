@@ -60,7 +60,7 @@ const ContactPage = ({ setCurrentPage }) => {
                     >
                         <div style={{ marginBottom: '40px' }}>
                             <div style={{ fontSize: '13px', color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '8px', fontWeight: 600 }}>Email</div>
-                            <a href="mailto:hello@kripio.com" style={{ fontSize: '20px', color: '#000000', fontWeight: 500, textDecoration: 'none' }}>hello@kripio.com</a>
+                            <a href="mailto:sales@kripio.in" style={{ fontSize: '20px', color: '#000000', fontWeight: 500, textDecoration: 'none' }}>sales@kripio.in</a>
                         </div>
                         <div style={{ marginBottom: '40px' }}>
                             <div style={{ fontSize: '13px', color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '8px', fontWeight: 600 }}>Response Time</div>
